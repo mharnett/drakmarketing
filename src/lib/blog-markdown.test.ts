@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { isVideoSrc, parseImageBlock, renderInlineMarkdown } from "./blog-markdown.ts";
-import { blogPosts } from "./blog-posts.ts";
+import { allBlogPosts, blogPosts } from "./blog-posts.ts";
 import { extractFaqs } from "./blog-seo.ts";
 import { allCaseStudies } from "./case-studies.ts";
 import { clientNameEntries, mentions } from "./client-names.ts";
@@ -96,8 +96,6 @@ test("split-brand-search-in-mmm post is dated for Monday, explains MMM and carri
   assert.equal(post!.date, "2026-11-16");
   assert.equal(post!.author, "Mark Harnett");
   assert.ok(post!.excerpt.length > 0 && post!.excerpt.length <= 220, "excerpt missing or too long");
-  // It is the newest post, so it leads the blog index.
-  assert.equal(blogPosts[0].slug, "split-brand-search-in-mmm");
   // The intro sections a marketer new to modeling needs, in order.
   const headings = post!.content.split("\n\n").filter((b) => b.startsWith("## "));
   assert.deepEqual(headings, [
@@ -137,4 +135,10 @@ test("split-brand-search-in-mmm post is dated for Monday, explains MMM and carri
   }
   // The page has no code-block renderer, so no indented blocks.
   assert.equal(post!.content.split("\n\n").filter((b) => b.startsWith("    ")).length, 0);
+});
+
+test("the blog index lists posts newest first, whatever order blogPosts is in", () => {
+  const dates = allBlogPosts.map((p) => p.date);
+  const sorted = [...dates].sort((a, b) => b.localeCompare(a));
+  assert.deepEqual(dates, sorted);
 });

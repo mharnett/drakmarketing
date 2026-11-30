@@ -11,6 +11,103 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "amazon-innovators-dilemma-shopping-agents",
+    title: "How Will Amazon Navigate the Innovator's Dilemma?",
+    date: "2026-11-30",
+    author: "Mark Harnett",
+    excerpt:
+      "My shopping agent paid $10 shipping on $10 of batteries and never offered Amazon, because Amazon blocks it. With $19.6B a quarter in ads at stake, Amazon is making the textbook incumbent move.",
+    content: `**Short answer:** Amazon earns about $20B a quarter selling sponsored listings to sellers who want shoppers' attention. AI shopping agents never look at those listings. So Amazon blocks outside agents and builds its own inside the ad business, the textbook incumbent move from Clayton Christensen's *The Innovator's Dilemma*. I doubt it can protect both the shopper and the ad line.
+
+**Key takeaways**
+
+- Meta's Muse agent never offered me Amazon, because Amazon blocks it.
+- The agent paid $10 shipping on $10 of batteries and didn't mention it. Agents are still worse than a careful person.
+- Amazon's ad business did $19.6B in Q3 2026, and agents skip sponsored listings.
+- Amazon is blocking outside agents and building its own, Alexa for Shopping.
+- Christensen's advice was to let the new thing compete with the old business. Amazon is doing the opposite.
+
+## What happened when I let an AI agent do my shopping?
+
+I used Meta's Muse, an AI agent that shops on your behalf, for a few errands last week. It bought the right things: light switches from Home Depot, mountain bike pads from a few small shops and some batteries. But it paid $10 shipping on $10 of batteries, and it never once offered Amazon.
+
+Getting the right stuff was pretty impressive.
+
+The shipping wasn't. A person would probably have noticed a 100% shipping charge and bought the batteries somewhere else.
+
+And Amazon only came up when I specifically asked for it.
+
+## Why didn't the agent offer Amazon?
+
+Because Amazon blocks it. Amazon confirmed to CBS News that it has blocked Muse from shopping on Amazon.com. It is also suing Perplexity over its Comet browser agent, and since March 2026 its seller agreement requires every AI agent to identify itself and stop when Amazon asks.
+
+The Perplexity case got a preliminary injunction in March. An appeals court paused it a week later, so it's still in court.
+
+Meanwhile Walmart, Best Buy, Wayfair, Gap and Sephora signed up as Muse partners.
+
+So the agent was just shopping the part of the internet that lets it in.
+
+## Why would Amazon turn away shoppers?
+
+Because the agent isn't the customer Amazon's ad business serves. Amazon's advertising revenue was $19.6B in Q3 2026, up about 11% year over year, and most of it is sellers paying for sponsored listings. Those listings only work when a person is looking at the page. An agent never sees them.
+
+An agent doesn't scroll. It reads the catalog, compares price and shipping (or in my case, forgets shipping) and buys.
+
+A seller paying for placement gets nothing from an agent that ignores placement.
+
+So every purchase that moves from a person browsing Amazon to an agent shopping for them is one the ad business can't touch.
+
+## What does the Innovator's Dilemma have to do with it?
+
+Clayton Christensen's 1997 book *The Innovator's Dilemma* argues that big companies lose to new technology because they protect their best customers and best margins. The new thing starts out worse on what those customers care about, so ignoring it looks like good management. Shopping agents fit that pattern pretty well.
+
+Today they're worse. Mine paid 100% shipping on the batteries. A Tom's Guide tester got Muse to work on 3 of 7 shopping prompts.
+
+But they're better at one thing Amazon can't copy without hurting itself. They don't care whose listing is sponsored.
+
+And the customers Amazon most needs to keep happy in this story are the sellers buying $19.6B a quarter in ads.
+
+## Is Amazon making the classic mistake?
+
+Probably, though it isn't ignoring agents. Amazon renamed its Rufus assistant to Alexa for Shopping in May 2026 and gave it a Buy for Me feature that buys from other retailers' sites. Amazon says that now covers over 500,000 products. It just wants the agent to be Amazon's, starting from Amazon's search page.
+
+That's a smart move. It's also exactly the move Christensen said incumbents make: build the new thing inside the old business, where it isn't allowed to hurt the old business.
+
+His advice was the opposite. Put the new thing somewhere it's allowed to eat your lunch.
+
+An Amazon agent that sends you to the best price with the cheapest shipping, sponsored or not, would be great for shoppers. I doubt it's great for the ad line.
+
+## What should we watch for next?
+
+Watch whether the courts let platforms keep agents out, and whether shoppers start skipping Amazon because their agent does. If the Perplexity case ends with a rule that platforms can block agents, Amazon's wall holds for a while. If shoppers stop thinking of Amazon first, the wall stops mattering.
+
+The second one is what would worry me if I ran the ad business.
+
+Amazon could also start selling something to agents instead of to eyeballs. Clean data and prices an agent can trust. That's a different business than sponsored listings.
+
+For now my agent shops at Home Depot and a few bike shops I'd never heard of.
+
+- [Amazon Q3 2026 results](https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report)
+- [Amazon blocks Muse (CBS News)](https://www.cbsnews.com/news/meta-ai-agent-muse-shopping/)
+- [Amazon v. Perplexity injunction (Bloomberg)](https://www.bloomberg.com/news/articles/2026-03-10/amazon-wins-court-order-blocking-perplexity-s-ai-shopping-bots)
+- [Amazon's agent policy for sellers (PPC Land)](https://ppc.land/amazons-new-ai-agent-rules-shake-up-sellers-before-march-4-deadline/)
+- [Alexa for Shopping and Buy for Me (Digital Commerce 360)](https://www.digitalcommerce360.com/2026/05/13/amazon-launches-ai-agent-alexa-for-shopping/)
+
+## FAQ
+
+### Does Amazon block AI shopping agents?
+
+Yes, many of them. Amazon confirmed it blocks Meta's Muse agent, it is suing Perplexity over its Comet agent, and since March 2026 its seller agreement requires AI agents to identify themselves. Amazon's own agent, Alexa for Shopping, is the one it allows.
+
+### How big is Amazon's advertising business?
+
+Amazon's advertising revenue was $19.6B in Q3 2026, about 10% of its net sales and up about 11% year over year. Most of it comes from sellers paying for sponsored placement on Amazon's own pages, which only pays off when a person sees it.
+
+### What is the Innovator's Dilemma?
+
+It is Clayton Christensen's 1997 argument that established companies lose to disruptive technology because they rationally protect their most profitable customers and products. The new technology starts out worse and gets ignored, then improves until the incumbent can't catch up.`,
+  },
+  {
     slug: "split-brand-search-in-mmm",
     title: "Putting My Paid Search Mistakes Into Other People's Tools",
     date: "2026-11-16",
