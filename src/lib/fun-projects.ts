@@ -94,7 +94,10 @@ A survey one side wins on turnout is pretty useless to the people who actually h
 
 ## What I built
 
-A map of the trail options, then a short ballot. Thumbs up or down on each option.
+A map of the trail options, then a short ballot. For each option: could live with it, couldn't, or don't know.
+
+![A bike rider answers Could live with it on a hiking-only trail, and the ballot moves to the next option](/videos/fun-projects/skeggs-could-live-with-it.mp4)
+*A bike rider rating a hiking-only option.*
 
 Votes are counted per group: hikers, bike riders, equestrians. An option only counts as agreed if more than half of every group can live with it.
 
@@ -178,6 +181,9 @@ Two people, different taste, four streaming services. The services recommend for
 
 So I built a picker from our own viewing history.
 
+![Tapping Yes on a title the other person already liked turns it into a match](/videos/fun-projects/movie-picks-match.mp4)
+*One yes, one new match.*
+
 ## The data
 
 Netflix and Prime Video both let you download your history. Prime's export had 68 ratings, 13 of them films. That's the export, not a bug.
@@ -233,4 +239,24 @@ export function funProjectShareImages(
   return project.heroImage
     ? [{ url: project.heroImage.src, alt: project.heroImage.alt }]
     : [];
+}
+
+export interface MediaBlock {
+  kind: "image" | "video";
+  alt: string;
+  src: string;
+  caption?: string;
+  /** Videos only: same path with .jpg, the first frame. */
+  poster?: string;
+}
+
+/** A content block that is only `![alt](src)`, optionally followed by a `*caption*` line. */
+export function parseMediaBlock(block: string): MediaBlock | null {
+  const m = block.match(/^!\[([^\]]*)\]\(([^)]+)\)(?:\s*\n\*([^*]+)\*)?$/);
+  if (!m) return null;
+  const [, alt, src, caption] = m;
+  const base = { alt, src, ...(caption ? { caption } : {}) };
+  return /\.mp4$/i.test(src)
+    ? { kind: "video", ...base, poster: src.replace(/\.mp4$/i, ".jpg") }
+    : { kind: "image", ...base };
 }

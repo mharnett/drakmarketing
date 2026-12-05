@@ -7,6 +7,7 @@ import {
   funProjects,
   formatFunProjectDate,
   funProjectShareImages,
+  parseMediaBlock,
 } from "@/lib/fun-projects";
 
 interface Props {
@@ -119,10 +120,33 @@ function renderContent(content: string) {
       return <h2 key={i}>{block.replace("## ", "")}</h2>;
     }
 
-    // Image block: ![alt](src) followed optionally by *caption*
-    const imgMatch = block.match(/^!\[([^\]]*)\]\(([^)]+)\)(?:\s*\n\*([^*]+)\*)?$/);
-    if (imgMatch) {
-      const [, alt, src, caption] = imgMatch;
+    // Media block: ![alt](src) followed optionally by *caption*. A .mp4 src is a video.
+    const media = parseMediaBlock(block);
+    if (media?.kind === "video") {
+      return (
+        <figure key={i} className="my-8">
+          <video
+            src={media.src}
+            poster={media.poster}
+            aria-label={media.alt}
+            className="mx-auto w-full max-w-[480px] rounded-lg border border-border bg-muted"
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            preload="metadata"
+          />
+          {media.caption && (
+            <figcaption className="mt-2 text-center text-xs text-muted-foreground italic">
+              {media.caption}
+            </figcaption>
+          )}
+        </figure>
+      );
+    }
+    if (media) {
+      const { alt, src, caption } = media;
       return (
         <figure key={i} className="my-8">
           <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-border">

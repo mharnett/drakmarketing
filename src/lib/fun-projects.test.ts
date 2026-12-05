@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { funProjects, funProjectShareImages } from "./fun-projects.ts";
+import { funProjects, funProjectShareImages, parseMediaBlock } from "./fun-projects.ts";
 
 const bySlug = (slug: string) => {
   const p = funProjects.find((x) => x.slug === slug);
@@ -102,4 +102,38 @@ test("Considered Ballot copy matches the live page: six questions", () => {
     assert.doesNotMatch(field, /\bnine\b/i);
   }
   assert.match(p.excerpt, /six questions/);
+});
+
+test("parseMediaBlock reads images, videos with a derived poster, and ignores prose", () => {
+  assert.deepEqual(parseMediaBlock("![A map](/images/a.jpg)\n*The map.*"), {
+    kind: "image", alt: "A map", src: "/images/a.jpg", caption: "The map.",
+  });
+  assert.deepEqual(parseMediaBlock("![A map](/images/a.jpg)"), {
+    kind: "image", alt: "A map", src: "/images/a.jpg",
+  });
+  assert.deepEqual(parseMediaBlock("![Voting](/videos/fun-projects/v.mp4)\n*Yes.*"), {
+    kind: "video", alt: "Voting", src: "/videos/fun-projects/v.mp4", caption: "Yes.",
+    poster: "/videos/fun-projects/v.jpg",
+  });
+  assert.equal(parseMediaBlock("Just a paragraph with ![x](y) inside."), null);
+});
+
+test("movie picks and Skeggs each embed a video whose file and poster exist", () => {
+  const want: Record<string, string> = {
+    "movie-picks": "/videos/fun-projects/movie-picks-match.mp4",
+    "skeggs-trail-options": "/videos/fun-projects/skeggs-could-live-with-it.mp4",
+  };
+  for (const [slug, src] of Object.entries(want)) {
+    const vids = bySlug(slug).content.split("\n\n").map(parseMediaBlock).filter((m) => m?.kind === "video");
+    assert.equal(vids.length, 1, `${slug} should embed exactly one video`);
+    assert.equal(vids[0]!.src, src);
+    assert.ok(existsSync(publicFile(vids[0]!.src)), `missing ${vids[0]!.src}`);
+    assert.ok(existsSync(publicFile(vids[0]!.poster!)), `missing poster ${vids[0]!.poster}`);
+  }
+});
+
+test("Skeggs copy matches the live ballot's answers", () => {
+  const c = bySlug("skeggs-trail-options").content;
+  assert.doesNotMatch(c, /Thumbs up or down/);
+  assert.match(c, /could live with it, couldn't, or don't know/);
 });
