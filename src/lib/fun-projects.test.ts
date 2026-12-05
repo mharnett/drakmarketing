@@ -131,3 +131,9 @@ test("movie picks and Skeggs each embed a video whose file and poster exist", ()
     assert.ok(existsSync(publicFile(vids[0]!.poster!)), `missing poster ${vids[0]!.poster}`);
   }
 });
+
+test("Skeggs copy matches the live ballot's answers", () => {
+  const c = bySlug("skeggs-trail-options").content;
+  assert.doesNotMatch(c, /Thumbs up or down/);
+  assert.match(c, /could live with it, couldn't, or don't know/);
+});

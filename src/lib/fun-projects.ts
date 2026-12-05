@@ -94,7 +94,7 @@ A survey one side wins on turnout is pretty useless to the people who actually h
 
 ## What I built
 
-A map of the trail options, then a short ballot. Thumbs up or down on each option.
+A map of the trail options, then a short ballot. For each option: could live with it, couldn't, or don't know.
 
 ![A bike rider answers Could live with it on a hiking-only trail, and the ballot moves to the next option](/videos/fun-projects/skeggs-could-live-with-it.mp4)
 *A bike rider rating a hiking-only option.*
