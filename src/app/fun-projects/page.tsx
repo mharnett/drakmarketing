@@ -27,12 +27,15 @@ export default function FunProjectsPage() {
         </p>
       </div>
 
-      <div className="space-y-10">
+      <div className="space-y-8">
         {sorted.map((project) => (
-          <article key={project.slug} className="group">
+          <article
+            key={project.slug}
+            className="group overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all hover:border-primary/40 hover:shadow-md"
+          >
             <Link href={`/fun-projects/${project.slug}`} className="block">
               {project.heroImage && (
-                <div className="mb-4 overflow-hidden rounded-lg border border-border">
+                <div className="overflow-hidden border-b border-border">
                   <Image
                     src={project.heroImage.src}
                     alt={project.heroImage.alt}
@@ -43,18 +46,20 @@ export default function FunProjectsPage() {
                   />
                 </div>
               )}
-              <time className="text-xs text-muted-foreground uppercase tracking-wide">
-                {formatFunProjectDate(project.date)}
-              </time>
-              <h2 className="mt-1 text-lg font-semibold tracking-tight group-hover:text-primary transition-colors">
-                {project.title}
-              </h2>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                {project.excerpt}
-              </p>
-              <span className="mt-2 inline-block text-sm font-medium text-primary">
-                Read more
-              </span>
+              <div className="p-6">
+                <time className="text-xs text-muted-foreground uppercase tracking-wide">
+                  {formatFunProjectDate(project.date)}
+                </time>
+                <h2 className="mt-1 text-lg font-semibold tracking-tight group-hover:text-primary transition-colors">
+                  {project.title}
+                </h2>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                  {project.excerpt}
+                </p>
+                <span className="mt-3 inline-block text-sm font-medium text-primary">
+                  Read more
+                </span>
+              </div>
             </Link>
           </article>
         ))}
