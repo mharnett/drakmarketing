@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { funProjects, formatFunProjectDate } from "@/lib/fun-projects";
 
 export const metadata: Metadata = {
@@ -30,6 +31,18 @@ export default function FunProjectsPage() {
         {sorted.map((project) => (
           <article key={project.slug} className="group">
             <Link href={`/fun-projects/${project.slug}`} className="block">
+              {project.heroImage && (
+                <div className="mb-4 overflow-hidden rounded-lg border border-border">
+                  <Image
+                    src={project.heroImage.src}
+                    alt={project.heroImage.alt}
+                    width={1200}
+                    height={630}
+                    sizes="(min-width: 768px) 720px, 100vw"
+                    className="aspect-[1200/630] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                </div>
+              )}
               <time className="text-xs text-muted-foreground uppercase tracking-wide">
                 {formatFunProjectDate(project.date)}
               </time>

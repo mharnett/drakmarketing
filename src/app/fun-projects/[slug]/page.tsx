@@ -3,7 +3,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
-import { funProjects, formatFunProjectDate } from "@/lib/fun-projects";
+import {
+  funProjects,
+  formatFunProjectDate,
+  funProjectShareImages,
+} from "@/lib/fun-projects";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -21,6 +25,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: `/fun-projects/${slug}` },
     title: project.title,
     description: project.excerpt,
+    // A page-level openGraph replaces the layout's, so restate siteName and locale.
+    openGraph: {
+      type: "article",
+      locale: "en_US",
+      siteName: "Drak Marketing",
+      title: project.title,
+      description: project.excerpt,
+      url: `/fun-projects/${slug}`,
+      images: funProjectShareImages(project),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.excerpt,
+      images: funProjectShareImages(project),
+    },
   };
 }
 

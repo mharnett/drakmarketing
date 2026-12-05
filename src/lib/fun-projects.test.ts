@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { funProjects } from "./fun-projects.ts";
+import { existsSync } from "node:fs";
+import { funProjects, funProjectShareImages } from "./fun-projects.ts";
 
 const bySlug = (slug: string) => {
   const p = funProjects.find((x) => x.slug === slug);
@@ -60,4 +61,45 @@ test("new posts follow the voice and privacy rules", () => {
       }
     }
   }
+});
+
+const publicFile = (src: string) => new URL(`../../public${src}`, import.meta.url);
+const inlineImages = (content: string) =>
+  [...content.matchAll(/^!\[([^\]]*)\]\(([^)]+)\)/gm)].map((m) => ({ alt: m[1], src: m[2] }));
+
+test("every fun project has a hero image that exists, for its thumbnail", () => {
+  for (const p of funProjects) {
+    assert.ok(p.heroImage, `${p.slug} has no heroImage`);
+    assert.ok(p.heroImage!.alt.trim(), `${p.slug} hero has no alt text`);
+    assert.ok(existsSync(publicFile(p.heroImage!.src)), `${p.slug} hero file missing: ${p.heroImage!.src}`);
+  }
+});
+
+test("every inline image points at a file that exists and has alt text", () => {
+  for (const p of funProjects) {
+    for (const img of inlineImages(p.content)) {
+      assert.ok(img.alt.trim(), `${p.slug} inline image without alt: ${img.src}`);
+      assert.ok(existsSync(publicFile(img.src)), `${p.slug} inline image missing: ${img.src}`);
+    }
+  }
+});
+
+test("movie picks shows the vote and matches screenshots", () => {
+  const srcs = inlineImages(bySlug("movie-picks").content).map((i) => i.src);
+  assert.ok(srcs.includes("/images/fun-projects/movie-picks-vote.jpg"));
+  assert.ok(srcs.includes("/images/fun-projects/movie-picks-matches.jpg"));
+});
+
+test("share images come from the hero image", () => {
+  const p = bySlug("skeggs-trail-options");
+  assert.deepEqual(funProjectShareImages(p), [{ url: p.heroImage!.src, alt: p.heroImage!.alt }]);
+  assert.deepEqual(funProjectShareImages({ ...p, heroImage: undefined }), []);
+});
+
+test("Considered Ballot copy matches the live page: six questions", () => {
+  const p = bySlug("considered-ballot");
+  for (const field of [p.excerpt, p.content]) {
+    assert.doesNotMatch(field, /\bnine\b/i);
+  }
+  assert.match(p.excerpt, /six questions/);
 });
