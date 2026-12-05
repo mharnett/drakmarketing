@@ -73,6 +73,11 @@ The Enigma machine took years. This took a Friday afternoon.
     date: "2026-12-04",
     excerpt:
       "Midpen is deciding whether a trail at Skeggs goes bike-only. A normal survey just counts who shows up. I built one where every group has to be able to live with the answer.",
+    heroImage: {
+      src: "/images/fun-projects/skeggs-map.jpg",
+      alt: "3D trail map of El Corte de Madera Creek with the ballot's start panel",
+      caption: "The map you see before the ballot. Orange trails are the ones in play.",
+    },
     content: `Midpen (the Midpeninsula Regional Open Space District) is planning trail changes at El Corte de Madera Creek. Most people call it Skeggs.
 
 One option on the table is a bike-only trail.
@@ -116,18 +121,25 @@ If you hike or ride horses at Skeggs, I especially want your ballot.`,
     title: "A Voter Guide That Starts With Your Values",
     date: "2026-12-04",
     excerpt:
-      "Most voter guides tell you how to vote. This one asks nine questions about what you care about, then applies your answers to every contest on your ballot, with the reasons.",
+      "Most voter guides tell you how to vote. This one asks six questions about what you value, then gives a recommendation for every contest on your ballot, with the best argument against it.",
+    heroImage: {
+      src: "/images/fun-projects/considered-ballot-questions.jpg",
+      alt: "The first two value questions: housing, and taxes that come with a specific plan",
+      caption: "Six questions. \"Not sure\" is a real answer.",
+    },
     content: `The November 2026 California ballot had 14 statewide propositions, 8 statewide offices, county measures and local races.
 
 Endorsement guides tell you what someone else thinks. I wanted my own answers, applied the same way to every contest.
 
 ## How it works
 
-You answer nine questions about values. Housing density, local taxes, laws by proposition, who's funding what, state borrowing, taxes on high earners, climate, public safety and schools.
+Six questions about what you value. The first is housing: build more homes even if neighborhoods change, or protect neighborhoods even if housing stays expensive.
 
 Each choice is one plain line. No party labels.
 
-Then it walks your whole ballot. For every contest you get a recommended vote, the reason, and a flag when two of your own answers point different ways.
+"Not sure" is a real answer. It turns the contests it decides into close calls worth a second look.
+
+Then it walks your whole ballot. For every contest you get a recommendation, the reason, and the best argument against it.
 
 You can override any of them. It keeps your reason.
 
@@ -145,6 +157,8 @@ Nothing you enter leaves your browser. And the same answers get the same recomme
 
 One person built it, so there's a feedback form for mistakes and anything that reads as slanted.
 
+It started with California. Virginia is in there now too.
+
 It's here: [The Considered Ballot](https://claude.ai/artifact/Fq2EjkmxT2crnfoA5aN6Fm). The election is over, but it's a decent template for the next one.`,
   },
   {
@@ -153,6 +167,11 @@ It's here: [The Considered Ballot](https://claude.ai/artifact/Fq2EjkmxT2crnfoA5a
     date: "2026-12-04",
     excerpt:
       "Picking something to watch took longer than it should. So I built a picker from our own Netflix and Prime history that only shows what we can stream, and lets us vote from our phones.",
+    heroImage: {
+      src: "/images/fun-projects/movie-picks-home.jpg",
+      alt: "Movie picks home page with today's pick, the reason it was picked, and Play on Roku buttons",
+      caption: "Today's pick, and why. (Second name blacked out.)",
+    },
     content: `Picking something to watch took longer than it should.
 
 Two people, different taste, four streaming services. The services recommend for one profile, not two.
@@ -177,7 +196,15 @@ Scores are IMDb and Rotten Tomatoes, pulled from OMDb. Their free tier is 1,000 
 
 It runs on a Mac at home. Scan a QR code and your phone joins.
 
-Each of us gives thumbs up or down, separately. A match is a title we both liked. Matches sort by whoever likes it less.
+Each of us gives thumbs up or down, separately.
+
+![Voting card: one title, how well it fits each of us, and Yes or No](/images/fun-projects/movie-picks-vote.jpg)
+*One title at a time. Yes or No.*
+
+A match is a title we both liked. Matches sort by whoever likes it less.
+
+![Matches tab showing a title we both said yes to, with Play on Roku](/images/fun-projects/movie-picks-matches.jpg)
+*Tonight's one match.*
 
 ## Roku
 
@@ -197,4 +224,13 @@ export function formatFunProjectDate(dateStr: string): string {
     month: "long",
     day: "numeric",
   });
+}
+
+/** Open Graph / Twitter images for a post: its hero image, or none. */
+export function funProjectShareImages(
+  project: FunProject,
+): { url: string; alt: string }[] {
+  return project.heroImage
+    ? [{ url: project.heroImage.src, alt: project.heroImage.alt }]
+    : [];
 }
