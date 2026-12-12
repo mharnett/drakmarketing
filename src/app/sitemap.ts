@@ -53,6 +53,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...toolPages,
     {
+      url: `${base}/tools/google-ads-program-audit`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${base}/work`,
       lastModified: new Date(),
       changeFrequency: "monthly",
