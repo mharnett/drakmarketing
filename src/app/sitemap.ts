@@ -8,8 +8,10 @@ import { funProjects } from "@/lib/fun-projects";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://drakmarketing.com";
 
-  const toolPages = tools.map((t) => ({
-    url: `${base}/tools/${t.slug}`,
+  // Tool pages: one per tools-data entry, plus tools with their own page.
+  const toolSlugs = [...tools.map((t) => t.slug), "trademark-serp-watch"];
+  const toolPages = toolSlugs.map((slug) => ({
+    url: `${base}/tools/${slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.8,

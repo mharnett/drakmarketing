@@ -9,9 +9,9 @@
 - Website: https://drakmarketing.com
 
 ## MCP Marketing Suite
-A collection of 8 open-source MCP servers with 201 tools:
+A collection of 8 open-source MCP servers with 204 tools:
 
-- **mcp-google-ads** (85 tools): Google Ads API with MCC support, GAQL queries, safe-by-default
+- **mcp-google-ads** (88 tools): Google Ads API with MCC support, GAQL queries, safe-by-default
 - **mcp-linkedin-ads** (11 tools): LinkedIn Campaign Manager reporting, predictive (lookalike) audiences, multi-account
 - **mcp-bing-ads** (13 tools): Microsoft Advertising, quality scores, shared negatives, budgets and bids
 - **mcp-ga4** (9 tools): Google Analytics 4, historical + realtime reports, custom dimensions

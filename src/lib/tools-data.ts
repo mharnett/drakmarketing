@@ -50,11 +50,11 @@ const servers: Tool[] = [
     name: "Google Ads MCP",
     package: "mcp-google-ads",
     description:
-      "MCP server for Google Ads API with MCC support, 85 tools for campaign management, and built-in safeguards.",
+      "MCP server for Google Ads API with MCC support, 88 tools for campaign management, and built-in safeguards.",
     longDescription:
       "A production-grade MCP server for Google Ads with full Multi-Client Center (MCC) support. Manage campaigns, ad groups, keywords, and ads across multiple accounts. Safe-by-default — all creates are PAUSED, with an approval workflow for destructive actions. Supports GAQL queries for custom reporting.",
     platform: "Google Ads",
-    toolCount: 85,
+    toolCount: 88,
     githubRepo: "mharnett/mcp-google-ads",
     npmPackage: "mcp-google-ads",
     installCommand: "npx mcp-google-ads",

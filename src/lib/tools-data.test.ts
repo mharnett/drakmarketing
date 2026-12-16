@@ -8,10 +8,10 @@ const bySlug = (slug: string) => {
   return t!;
 };
 
-// Counted from each repo's src/tools.ts: Google on 2026-11-12 (main @ 34c6e2f);
+// Counted from each repo's src/tools.ts: Google on 2026-12-11 (main @ f9d8990, 2.2.0);
 // LinkedIn npm 1.2.0 on 2026-11-12; Bing (1.3.2) on 2026-10-30.
 test("Google, LinkedIn and Bing tool counts match the published servers", () => {
-  assert.equal(bySlug("google-ads").toolCount, 85);
+  assert.equal(bySlug("google-ads").toolCount, 88);
   assert.equal(bySlug("linkedin-ads").toolCount, 11);
   assert.equal(bySlug("bing-ads").toolCount, 13);
 });
