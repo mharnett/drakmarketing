@@ -1,6 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { INSTALL_CMD, setupChecks } from "./program-audit.ts";
 
 // JSX wraps sentences across lines and escapes apostrophes, so compare the
 // page source as one line of plain text.
@@ -18,6 +21,18 @@ const TOOLS = "src/app/tools/page.tsx";
 const AUDIT = "src/app/tools/google-ads-program-audit/page.tsx";
 const SITEMAP = "src/app/sitemap.ts";
 const SLUG = "/tools/google-ads-program-audit";
+const LIB = "src/lib/program-audit.ts";
+
+// The local mcp-google-ads checkout (monorepo: bus-dev/<this repo> ->
+// mcps/mcp-google-ads). Override with MCP_GOOGLE_ADS_DIR.
+const MCP_DIR =
+  process.env.MCP_GOOGLE_ADS_DIR ??
+  fileURLToPath(new URL("../../../../mcps/mcp-google-ads", import.meta.url));
+
+// The page's copy: the page itself plus the shared lists it renders.
+async function auditCopy(): Promise<string> {
+  return (await pageText(AUDIT)) + " " + (await pageText(LIB));
+}
 
 test("the /tools page lists the program audit and links to its page", async () => {
   const text = await pageText(TOOLS);
@@ -50,10 +65,11 @@ test("the audit page names the buyer: stalled B2B programs, first 90 days", asyn
 });
 
 test("the audit page covers each setup check, then the asset checks, then the theory", async () => {
-  const text = await pageText(AUDIT);
+  const text = await auditCopy();
   for (const check of [
     /what the bidder is trained on/i,
     /CRM\)? outcomes/i,
+    /CRM uploads are accepted/i,
     /auto-applied recommendations/i,
     /broad match/i,
     /negatives/i,
@@ -72,15 +88,45 @@ test("the audit page covers each setup check, then the asset checks, then the th
   }
 });
 
-test("install steps come from the mcp-google-ads README, not invented", async () => {
+test("the page renders the install command and setup checks from the shared module", async () => {
   const text = await pageText(AUDIT);
-  // README "Quick install" command, verbatim.
-  assert.ok(
-    text.includes(
-      "claude mcp add --env GOOGLE_ADS_DEVELOPER_TOKEN=YOUR_DEVELOPER_TOKEN --env GOOGLE_ADS_CLIENT_ID=YOUR_CLIENT_ID --env GOOGLE_ADS_CLIENT_SECRET=YOUR_CLIENT_SECRET --env GOOGLE_ADS_REFRESH_TOKEN=YOUR_REFRESH_TOKEN --transport stdio mcp-google-ads -- npx -y mcp-google-ads",
-    ),
-    "quick install command",
-  );
+  assert.ok(text.includes('from "@/lib/program-audit"'), "page imports the shared module");
+  assert.ok(text.includes("{INSTALL_CMD}"), "page renders INSTALL_CMD");
+  assert.ok(text.includes("items={setupChecks}"), "page renders setupChecks");
+  assert.doesNotMatch(text, /claude mcp add/, "no second, inline copy of the command");
+  assert.doesNotMatch(text, /DEVELOPER_TOKEN/, "no developer-token flag anywhere on the page");
+});
+
+test("install command has the 3.0.0 shape: no developer token, own OAuth client", () => {
+  // mcp-google-ads 3.0.0 dropped the developer token: Google retired them.
+  assert.doesNotMatch(INSTALL_CMD, /DEVELOPER_TOKEN/);
+  for (const v of ["CLIENT_ID", "CLIENT_SECRET", "REFRESH_TOKEN"]) {
+    assert.ok(INSTALL_CMD.includes(`--env GOOGLE_ADS_${v}=YOUR_${v}`), v);
+  }
+  assert.ok(INSTALL_CMD.startsWith("claude mcp add "));
+  assert.ok(INSTALL_CMD.endsWith(" -- npx -y mcp-google-ads"));
+});
+
+test("install command is verbatim the mcp-google-ads README Quick install", async (t) => {
+  const readme = `${MCP_DIR}/README.md`;
+  if (!existsSync(readme)) return t.skip(`no mcp-google-ads checkout at ${MCP_DIR}`);
+  const md = await readFile(readme, "utf8");
+  const quick = md.slice(md.indexOf("## Quick install"));
+  const line = quick.split("\n").find((l) => l.startsWith("claude mcp add "));
+  assert.equal(INSTALL_CMD, line?.trim());
+});
+
+test("setup checks match the skill's SKILL.md section 2, one for one", async (t) => {
+  const skill = `${MCP_DIR}/skills/google-ads-program-audit/SKILL.md`;
+  if (!existsSync(skill)) return t.skip(`no mcp-google-ads checkout at ${MCP_DIR}`);
+  const md = await readFile(skill, "utf8");
+  const headings = md.match(/^### 2\.\d+ .+$/gm) ?? [];
+  assert.ok(headings.length > 0, "SKILL.md has ### 2.N setup checks");
+  assert.equal(setupChecks.length, headings.length, headings.join("\n"));
+});
+
+test("the other install steps come from the mcp-google-ads README", async () => {
+  const text = await pageText(AUDIT);
   // README "Skills": copy the skill folder into ~/.claude/skills/.
   assert.match(text, /~\/\.claude\/skills\//);
   assert.ok(
@@ -90,6 +136,15 @@ test("install steps come from the mcp-google-ads README, not invented", async ()
   assert.match(text, /GOOGLE_ADS_MCP_WRITE/);
 });
 
+test("setup step 1 and the FAQ include applying for Explorer access", async () => {
+  const text = await pageText(AUDIT);
+  const step1 = text.slice(text.indexOf("Run it on your account"), text.indexOf("Add the server"));
+  assert.match(step1, /apply for Explorer access/i, "step 1 names the Explorer application");
+  assert.match(step1, /Test access/i, "step 1 says a new project starts at Test");
+  const faq = text.slice(text.indexOf("What do I need to run it?"));
+  assert.match(faq, /Explorer access/i, "FAQ names Explorer access");
+});
+
 test("the one next step is a short call with Mark through the site's contact page", async () => {
   const text = await pageText(AUDIT);
   assert.ok(text.includes('href="/contact"'), "no link to /contact");
@@ -97,7 +152,7 @@ test("the one next step is a short call with Mark through the site's contact pag
 });
 
 test("the audit page carries no price, no em dashes, and spells out CRM first", async () => {
-  const text = await pageText(AUDIT);
+  const text = await auditCopy();
   assert.doesNotMatch(text, /\$\d/, "no price on the page");
   assert.doesNotMatch(text, /price: "/, "no price in structured data");
   assert.doesNotMatch(text, /—|&mdash;/, "Mark's voice: no em dashes");

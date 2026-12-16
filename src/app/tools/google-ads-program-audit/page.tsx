@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, ShieldCheck, Terminal } from "lucide-react";
+import { INSTALL_CMD, setupChecks } from "@/lib/program-audit";
 
 const NAME = "Google Ads Program Audit";
 const SLUG = "/tools/google-ads-program-audit";
@@ -11,54 +12,11 @@ const REPO = "https://github.com/mharnett/mcp-google-ads";
 const SKILL_FOLDER =
   "https://github.com/mharnett/mcp-google-ads/tree/main/skills/google-ads-program-audit";
 
-// Verbatim from the mcp-google-ads README, "Quick install".
-const INSTALL_CMD =
-  "claude mcp add --env GOOGLE_ADS_DEVELOPER_TOKEN=YOUR_DEVELOPER_TOKEN --env GOOGLE_ADS_CLIENT_ID=YOUR_CLIENT_ID --env GOOGLE_ADS_CLIENT_SECRET=YOUR_CLIENT_SECRET --env GOOGLE_ADS_REFRESH_TOKEN=YOUR_REFRESH_TOKEN --transport stdio mcp-google-ads -- npx -y mcp-google-ads";
-
 export const metadata: Metadata = {
   alternates: { canonical: "/tools/google-ads-program-audit" },
   title: NAME,
   description: DESCRIPTION,
 };
-
-const setupChecks = [
-  {
-    title: "What the bidder is trained on",
-    body: "A newsletter signup marked Primary teaches it to buy cheap, unqualified clicks.",
-  },
-  {
-    title: "Whether customer relationship management (CRM) outcomes reach the bidder",
-    body: "If qualified leads never come back into Google Ads, it can't tell a buyer from a student.",
-  },
-  {
-    title: "Auto-applied recommendations",
-    body: "These can raise budgets and add keywords without anyone deciding to.",
-  },
-  {
-    title: "Broad match and negatives",
-    body: "Broad match on a weak signal buys whatever is cheapest. Few negatives makes it worse.",
-  },
-  {
-    title: "Search Partners and Display expansion",
-    body: "B2B buyers rarely convert there.",
-  },
-  {
-    title: "Performance Max and AI Max",
-    body: "Both hand query choice to Google. Without a real conversion signal they spend fast on the cheapest one.",
-  },
-  {
-    title: "Location targeting",
-    body: "\"Presence or interest\" serves ads to people outside the market you sell to.",
-  },
-  {
-    title: "Landing page destinations",
-    body: "High-intent searches sent to the homepage, a blog post or a gated asset.",
-  },
-  {
-    title: "Budget limits",
-    body: "Too little budget for the bidder to learn, or spread over too many campaigns.",
-  },
-];
 
 const assetChecks = [
   {
@@ -82,7 +40,7 @@ const faqs = [
   },
   {
     q: "What do I need to run it?",
-    a: "Claude Code, your own Google Cloud project set up for Google Ads, and an OAuth client in it. The mcp-google-ads README walks through that setup.",
+    a: "Claude Code, and your own Google Cloud project with the Google Ads API enabled, Explorer access to it, and an OAuth client in it. A new project starts at Test access, which only works on test accounts, so apply for Explorer first. The mcp-google-ads README walks through that setup.",
   },
   {
     q: "What do I get at the end?",
@@ -231,7 +189,11 @@ export default function GoogleAdsProgramAuditPage() {
         <ol className="mt-4 space-y-4 text-sm text-muted-foreground">
           <li>
             <span className="font-medium text-foreground">1.</span> Set up your
-            own Google Cloud project, OAuth client and refresh token. The{" "}
+            own Google Cloud project and enable the Google Ads API in it. That
+            gives it Test access, which only works on test accounts, so apply
+            for Explorer access on the Google Ads API overview page in the
+            project. Review is automated and usually approves it. Then create an
+            OAuth client and a refresh token. The{" "}
             <a
               href={`${REPO}#setup`}
               target="_blank"
