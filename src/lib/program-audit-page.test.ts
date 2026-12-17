@@ -462,3 +462,37 @@ test("the Script box is short, scrolls, and has a copy icon in its top-right cor
   assert.match(c, /sendEvent\("audit_script_copy", \{\}\)/);
   assert.ok((await import("./audit-feedback.ts")).AUDIT_EVENTS.includes("audit_script_copy" as never));
 });
+
+// ---------------------------------------------------------------- Screenshots
+// Mark's 12-17 feedback: the steps were still too technical. Each step now
+// shows a screenshot of the real Google Ads screen, marked where to click.
+const SHOTS = [
+  "step-1-scripts-menu.jpg",
+  "step-2-new-script.jpg",
+  "step-3-editor.jpg",
+  "step-4-logs.jpg",
+];
+
+test("the Script steps show the four screenshots in order, each with alt text and a real file", async () => {
+  const b = await body();
+  const s = b.slice(h2(b, "Run it as a Google Ads Script"), h2(b, "What it checks"));
+  let last = -1;
+  for (const shot of SHOTS) {
+    const src = `/images/tools/program-audit/${shot}`;
+    const at = s.indexOf(`src="${src}"`);
+    assert.ok(at > last, `${shot} appears after the one before it`);
+    last = at;
+    const tag = s.slice(s.lastIndexOf("<Image", at), s.indexOf("/>", at));
+    assert.match(tag, /alt="[^"]{20,}"/, `${shot} has descriptive alt text`);
+    assert.match(tag, /width=\{\d+\}/);
+    assert.match(tag, /height=\{\d+\}/);
+    assert.ok(existsSync(new URL(`../../public${src}`, import.meta.url)), `${src} exists`);
+  }
+});
+
+test("the Script steps say what the Authorize window asks for: pick the account, then Allow", async () => {
+  const s = scriptSection(await pageText(AUDIT));
+  assert.match(s, /Click Authorize/);
+  assert.match(s, /click Allow/i);
+  assert.match(s, /says Done/i, "tells the reader when Preview has finished");
+});

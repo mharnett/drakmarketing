@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -222,66 +223,114 @@ export default async function GoogleAdsProgramAuditPage() {
           </div>
         </div>
 
-        <ol className="mt-5 space-y-4 text-sm text-muted-foreground">
+        <ol className="mt-5 space-y-8 text-sm text-muted-foreground">
           <li>
-            <span className="font-medium text-foreground">1.</span> Open the
-            client account, not a manager account. Go to{" "}
+            <span className="font-medium text-foreground">1.</span>{" "}
+            Open Google Ads for the account you want to check. If you see a list of
+            accounts, click one to open it first. The script won&apos;t run from
+            a manager account.
+          </li>
+          <li>
+            <span className="font-medium text-foreground">2.</span> In the menu
+            on the left, click{" "}
             <span className="font-medium text-foreground">
               Tools → Bulk actions → Scripts
-            </span>{" "}
-            and click{" "}
-            <span className="font-medium text-foreground">+ New script</span>.
-          </li>
-          <li>
-            <span className="font-medium text-foreground">2.</span> Name it{" "}
-            <span className="font-medium text-foreground">
-              Program Audit (read-only)
             </span>
-            . Google shows that name on the permission screen. Left blank, it
-            says &ldquo;Unnamed script&rdquo;.
+            .
+            <Image
+              src="/images/tools/program-audit/step-1-scripts-menu.jpg"
+              width={338}
+              height={470}
+              alt="Google Ads left menu with Tools, then Bulk actions, then Scripts circled and numbered 1 to 3"
+              className="mt-3 h-auto w-full max-w-[260px] rounded-lg border border-border"
+            />
           </li>
           <li>
-            <span className="font-medium text-foreground">3.</span>{" "}
-            {scriptSource ? (
-              <>
-                Copy the script with the icon in the box&apos;s corner and paste it
-                in, replacing what&apos;s in the editor. Scroll the box to read it
-                first.
-                <ScriptBox source={scriptSource} />
-              </>
-            ) : (
-              <>
-                Paste in{" "}
-                <TrackedLink
-                  href={SCRIPT_FILE}
-                  event="audit_script_link_click"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-foreground underline underline-offset-2"
-                >
-                  the script
-                </TrackedLink>
-                , replacing what&apos;s in the editor.
-              </>
-            )}
+            <span className="font-medium text-foreground">3.</span> Click the
+            blue <span className="font-medium text-foreground">+</span> button,
+            then <span className="font-medium text-foreground">+ New script</span>.
+            <Image
+              src="/images/tools/program-audit/step-2-new-script.jpg"
+              width={680}
+              height={330}
+              alt="Google Ads Scripts page with the menu open and New script circled"
+              className="mt-3 h-auto w-full max-w-md rounded-lg border border-border"
+            />
           </li>
           <li>
-            <span className="font-medium text-foreground">4.</span>{" "}
-            Click Authorize. The editor says scripts must be authorized before they
-            can make changes. This one doesn&apos;t make any, but Google asks
-            every script the same way.
+            <span className="font-medium text-foreground">4.</span> The script
+            editor opens. Do these four things, numbered on the picture:
+            <Image
+              src="/images/tools/program-audit/step-3-editor.jpg"
+              width={1136}
+              height={276}
+              alt="Google Ads script editor with the name field, the code box, the Authorize link and the Preview button numbered 1 to 4"
+              className="mt-3 h-auto w-full rounded-lg border border-border"
+            />
+            <ol className="mt-3 space-y-3 pl-5">
+              <li>
+                <span className="font-medium text-foreground">①</span> Type the
+                name{" "}
+                <span className="font-medium text-foreground">
+                  Program Audit (read-only)
+                </span>
+                . Google shows that name on the permission screen. Left blank, it
+                says &ldquo;Unnamed script&rdquo;.
+              </li>
+              <li>
+                <span className="font-medium text-foreground">②</span>{" "}
+                {scriptSource ? (
+                  <>
+                    Delete the three lines already in the code box. Copy the
+                    script with the icon in the corner of the box below, and
+                    paste it in. Scroll the box to read it first.
+                    <ScriptBox source={scriptSource} />
+                  </>
+                ) : (
+                  <>
+                    Delete the three lines already in the code box, and paste in{" "}
+                    <TrackedLink
+                      href={SCRIPT_FILE}
+                      event="audit_script_link_click"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-foreground underline underline-offset-2"
+                    >
+                      the script
+                    </TrackedLink>
+                    .
+                  </>
+                )}
+              </li>
+              <li>
+                <span className="font-medium text-foreground">③</span> Click
+                Authorize. A Google window opens: choose your Google account,
+                then click Allow. This script makes no changes, but Google asks
+                the same of every script.
+              </li>
+              <li>
+                <span className="font-medium text-foreground">④</span> Click
+                Preview, never Run.
+              </li>
+            </ol>
           </li>
           <li>
-            <span className="font-medium text-foreground">5.</span> Click
-            Preview, never Run.
-          </li>
-          <li>
-            <span className="font-medium text-foreground">6.</span> Open{" "}
-            <span className="font-medium text-foreground">Logs</span>{" "}
-            and read the SUMMARY at the top of the Logs. It names the one thing to fix
-            first, the change to make, and what should move if it works. The
-            detail for each check sits under it, marked OK, Flag or Can&apos;t
-            tell.
+            <span className="font-medium text-foreground">5.</span> Wait until
+            it says Done next to the tabs, usually under a minute. Then click{" "}
+            <span className="font-medium text-foreground">Logs</span>.
+            <Image
+              src="/images/tools/program-audit/step-4-logs.jpg"
+              width={1136}
+              height={283}
+              alt="The Logs tab circled under the script editor, next to the word Done, with the log text blurred"
+              className="mt-3 h-auto w-full rounded-lg border border-border"
+            />
+            <p className="mt-3">
+              Read the SUMMARY at the top of the Logs. It names the one thing to
+              fix first, the change to make, and what should move if it works.
+              The detail for each check sits under it, marked OK, Flag or
+              Can&apos;t tell.
+            </p>
           </li>
         </ol>
 
