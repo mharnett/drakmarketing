@@ -11,6 +11,100 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "google-ads-program-audit-script",
+    title: "Codifying My Google Demand Gen Best Practices for Everyone to Use",
+    date: "2026-12-17",
+    author: "Mark Harnett",
+    excerpt:
+      "I turned the 13 checks I run first on a stalled B2B Google Ads program into a free, read-only Google Ads Script. Paste it in, click Preview, and the Logs tell you what to fix first.",
+    content: `**Short answer:** I turned the 13 checks I run first on a stalled business-to-business (B2B) Google Ads program into a free, read-only Google Ads Script. You paste it into the account, click Preview and read the Logs. About 5 minutes. The top of the Logs says the one thing to fix first, in plain English.
+
+**Key takeaways**
+
+- When a B2B Google Ads program stalls, check the setup before the ads.
+- The Script runs 13 checks: 10 on setup, 3 on the ads.
+- It only reads, runs in Preview and sends nothing out of the account.
+- In one B2B software account I manage, a lead form action the bidder optimized to had zero conversions in 90 days.
+- The Logs open with a SUMMARY: what to fix first, the change to make and what should move if it works.
+
+## Why check the setup before the ads?
+
+Because the bidder learns from whatever you tell it counts as a conversion. If that's a page view, or a form fill nobody ever qualifies, Smart Bidding gets very good at buying page views and junk leads. New ad copy won't fix that. A lot of the stalled programs I open have at least one problem like this.
+
+The usual suspects:
+
+- The bidder is optimizing to page views or other micro-conversions.
+- Your customer relationship management (CRM) system never tells Google which leads turned out to be real.
+- A conversion action you bid on has recorded zero conversions in 90 days.
+- Auto-applied recommendations are quietly rewriting your campaigns.
+
+Only once those look fine do I look at the ads.
+
+## What does the Script check?
+
+Ten setup checks, then three on the ads. Setup covers what the bidder is trained on, whether CRM outcomes reach it, CRM upload errors, auto-applied recommendations, broad match and negatives, Search Partners and Display expansion, Performance Max and AI Max, location targeting, landing page destinations and budget limits.
+
+The three ad checks are the offer, the message and the landing page.
+
+I judge the message by expected click-through rate on the keywords with the most impressions. Ad Strength measures asset variety, so I ignore it.
+
+Some checks need things the account can't show, like your sales records or a person reading the landing page. Those say Can't tell, and what to check by hand. The Script doesn't guess.
+
+## What did it find in a real account?
+
+In one B2B software account I manage, a lead form conversion action the bidder was set to optimize to had recorded zero conversions in 90 days. The first version of the Script missed it. I caught it checking a Preview run against the account by hand, then added the check. One account, one run, not a benchmark.
+
+A bid-on action that never fires is either broken tracking or a form nobody uses.
+
+Either way the bidder can't learn anything from it.
+
+## Is it safe to run a Google Ads Script on my account?
+
+Yes, if you read it first and only click Preview. Preview can't apply changes to the account. The code only reads: every call is a search query, plus the account name. It writes to the Logs panel and nowhere else. No spreadsheet, no email, nothing sent to me.
+
+Google's permission screen will still ask to "See, edit, create, and delete your Google Ads accounts and data". Every Google Ads script gets that same permission. Google doesn't offer a read-only one.
+
+It's a bit unnerving the first time.
+
+So the Script asks you to name it Program Audit (read-only) before you authorize, and the permission screen says what it is.
+
+The code is on GitHub if you'd rather read it before pasting: [program-audit.gs](https://github.com/mharnett/mcp-google-ads/blob/main/skills/google-ads-program-audit/script/program-audit.gs).
+
+## How do I run it?
+
+Open the account you want to check, not a manager account. Go to Tools, Bulk actions, Scripts and click the plus button, then New script. Name it, paste the Script, click Authorize, then click Preview, never Run. When it says Done, open the Logs tab and read the SUMMARY at the top.
+
+![The Google Ads script editor with the name field, the code box, the Authorize link and the Preview button numbered 1 to 4](/images/tools/program-audit/step-3-editor.jpg)
+
+The [tool page](/tools/google-ads-program-audit) has a screenshot for every step and a copy button for the Script.
+
+## What do the Logs tell me?
+
+A SUMMARY first, in plain English: the one thing to fix first, the change to make, and what should move if it works. Then what else was flagged, what to check by hand and what looks fine. The detail for each check sits underneath, marked OK, Flag or Can't tell.
+
+If you want more, with a table per section and a written theory of why the program stalled, the same checks run in Claude Code through my open source Google Ads MCP server. The tool page has the install.
+
+I'm looking for a few B2B lead gen accounts to run it before I push it harder.
+
+The end of the Logs has a two-click feedback link. It asks whether the summary helped and which checks looked wrong. No account data.
+
+If something breaks, tell me.
+
+## FAQ
+
+### Can a Google Ads Script change my account in Preview mode?
+
+No. Preview runs the script's code but never applies changes to campaigns, ads, keywords or bids. This Script also only reads, so there is nothing for Preview to block. Scheduling a script or clicking Run are the only ways it makes live changes.
+
+### Does the audit Script send my account data anywhere?
+
+No. It writes only to the Logs panel inside your Google Ads account. It makes no spreadsheet, sends no email and calls no outside website. The feedback link at the end opens a page that asks two questions and records no account data.
+
+### Why does Google ask for edit access to run a read-only script?
+
+Google Ads Scripts have one permission scope, which covers seeing, editing, creating and deleting account data. Every script asks for it, whatever its code does. Google offers no read-only scope, so the protection comes from reading the code and running it in Preview.`,
+  },
+  {
     slug: "amazon-innovators-dilemma-shopping-agents",
     title: "How Will Amazon Navigate the Innovator's Dilemma?",
     date: "2026-11-30",
