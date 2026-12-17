@@ -28,6 +28,7 @@ export const AUDIT_EVENTS = [
   "audit_feedback",
   "audit_script_link_click",
   "audit_contact_click",
+  "audit_script_copy",
 ] as const;
 export type AuditEvent = (typeof AUDIT_EVENTS)[number];
 

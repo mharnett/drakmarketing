@@ -231,7 +231,9 @@ test("the consent warning quotes Google's prompt and comes before the Authorize 
 // The rendered component only, so constants above it can't satisfy an order check.
 async function body(): Promise<string> {
   const text = await pageText(AUDIT);
-  return text.slice(text.indexOf("export default function"));
+  const at = text.search(/export default (async )?function/);
+  assert.ok(at >= 0, "page has a default export function");
+  return text.slice(at);
 }
 
 function h2(text: string, heading: string): number {
@@ -405,4 +407,58 @@ test("the page renders the example as logical lines, not the 90-column text in a
   const text = await pageText(AUDIT);
   assert.match(text, /summaryLogicalLines\(SUMMARY_EXAMPLE\)/);
   assert.doesNotMatch(text, /\{SUMMARY_EXAMPLE\}/, "no raw pre-wrapped example");
+});
+
+// ---------------------------------------------------------------- Script copy box
+
+const SCRIPT_BOX = "src/components/script-box.tsx";
+const GOOD_SOURCE = "/**\n * Google Ads Program Audit, read-only Google Ads Script.\n */\nfunction main() {}\n";
+
+test("loadScriptSource fetches the Script from mcp-google-ads main, revalidated daily", async () => {
+  const load = (lib as Record<string, unknown>).loadScriptSource as
+    | ((f: typeof fetch) => Promise<string | null>)
+    | undefined;
+  assert.equal(typeof load, "function", "program-audit exports loadScriptSource");
+  let seen: { url: string; init: RequestInit & { next?: { revalidate?: number } } } | null = null;
+  const ok = (async (url: string, init: RequestInit) => {
+    seen = { url, init };
+    return new Response(GOOD_SOURCE, { status: 200 });
+  }) as unknown as typeof fetch;
+  assert.equal(await load!(ok), GOOD_SOURCE);
+  assert.equal(
+    seen!.url,
+    "https://raw.githubusercontent.com/mharnett/mcp-google-ads/main/skills/google-ads-program-audit/script/program-audit.gs",
+  );
+  assert.equal(seen!.init.next?.revalidate, 86400);
+});
+
+test("loadScriptSource returns null, never a bad copy, when GitHub fails or sends something else", async () => {
+  const load = (lib as Record<string, unknown>).loadScriptSource as (f: typeof fetch) => Promise<string | null>;
+  const respond = (body: string, status = 200) =>
+    (async () => new Response(body, { status })) as unknown as typeof fetch;
+  assert.equal(await load(respond("Not Found", 404)), null);
+  assert.equal(await load(respond("<!DOCTYPE html><html>rate limited</html>")), null);
+  assert.equal(await load(respond("")), null);
+  assert.equal(await load((async () => { throw new Error("offline"); }) as unknown as typeof fetch), null);
+});
+
+test("step 3 is a copy box for the Script, with the GitHub link only as a fallback", async () => {
+  const b = await body();
+  const s = b.slice(h2(b, "Run it as a Google Ads Script"), h2(b, "What it checks"));
+  assert.match(b, /const scriptSource = await loadScriptSource\(\);/);
+  assert.match(s, /<ScriptBox source=\{scriptSource\}/);
+  assert.match(s, /Copy the script/);
+  assert.match(s, /scriptSource \?/, "the box renders only when the Script loaded");
+});
+
+test("the Script box is short, scrolls, and has a copy icon in its top-right corner that sends a no-data event", async () => {
+  const c = await readFile(new URL(`../../${SCRIPT_BOX}`, import.meta.url), "utf8");
+  assert.match(c, /^"use client";/);
+  assert.match(c, /max-h-\w+/, "short box");
+  assert.match(c, /overflow-auto/, "scrolls");
+  assert.match(c, /absolute right-\d+ top-\d+/, "copy icon top-right");
+  assert.match(c, /aria-label="Copy the script"/);
+  assert.match(c, /navigator\.clipboard\.writeText\(source\)/, "copies the whole Script");
+  assert.match(c, /sendEvent\("audit_script_copy", \{\}\)/);
+  assert.ok((await import("./audit-feedback.ts")).AUDIT_EVENTS.includes("audit_script_copy" as never));
 });

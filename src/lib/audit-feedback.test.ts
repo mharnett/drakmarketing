@@ -93,7 +93,7 @@ test("sendEvent refuses event names outside the allow-list", () => {
   assert.equal(fb.sendEvent("page_view" as never, {}, win), false);
   assert.deepEqual(calls, []);
   assert.deepEqual([...fb.AUDIT_EVENTS].sort(), [
-    "audit_contact_click", "audit_feedback", "audit_script_link_click",
+    "audit_contact_click", "audit_feedback", "audit_script_copy", "audit_script_link_click",
   ]);
 });
 

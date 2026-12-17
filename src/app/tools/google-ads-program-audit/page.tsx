@@ -9,7 +9,14 @@ import {
   Terminal,
   TriangleAlert,
 } from "lucide-react";
-import { INSTALL_CMD, SUMMARY_EXAMPLE, setupChecks, summaryLogicalLines } from "@/lib/program-audit";
+import {
+  INSTALL_CMD,
+  SUMMARY_EXAMPLE,
+  loadScriptSource,
+  setupChecks,
+  summaryLogicalLines,
+} from "@/lib/program-audit";
+import { ScriptBox } from "@/components/script-box";
 import { TrackedLink } from "@/components/tracked-link";
 
 const NAME = "Google Ads Program Audit";
@@ -108,7 +115,8 @@ function CheckList({ items }: { items: { title: string; body: string }[] }) {
   );
 }
 
-export default function GoogleAdsProgramAuditPage() {
+export default async function GoogleAdsProgramAuditPage() {
+  const scriptSource = await loadScriptSource();
   return (
     <section className="mx-auto max-w-3xl px-6 py-16 md:py-24">
       <script
@@ -233,17 +241,29 @@ export default function GoogleAdsProgramAuditPage() {
             says &ldquo;Unnamed script&rdquo;.
           </li>
           <li>
-            <span className="font-medium text-foreground">3.</span> Paste in{" "}
-            <TrackedLink
-              href={SCRIPT_FILE}
-              event="audit_script_link_click"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-foreground underline underline-offset-2"
-            >
-              the script
-            </TrackedLink>
-            , replacing what&apos;s in the editor.
+            <span className="font-medium text-foreground">3.</span>{" "}
+            {scriptSource ? (
+              <>
+                Copy the script with the icon in the box&apos;s corner and paste it
+                in, replacing what&apos;s in the editor. Scroll the box to read it
+                first.
+                <ScriptBox source={scriptSource} />
+              </>
+            ) : (
+              <>
+                Paste in{" "}
+                <TrackedLink
+                  href={SCRIPT_FILE}
+                  event="audit_script_link_click"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-foreground underline underline-offset-2"
+                >
+                  the script
+                </TrackedLink>
+                , replacing what&apos;s in the editor.
+              </>
+            )}
           </li>
           <li>
             <span className="font-medium text-foreground">4.</span>{" "}

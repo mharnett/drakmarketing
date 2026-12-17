@@ -101,3 +101,25 @@ export function summaryLogicalLines(text: string): { indent: number; text: strin
   }
   return out;
 }
+
+/** The Script on mcp-google-ads main, as plain text. */
+export const SCRIPT_RAW_URL =
+  "https://raw.githubusercontent.com/mharnett/mcp-google-ads/main/skills/google-ads-program-audit/script/program-audit.gs";
+
+/**
+ * The Script's source for the page's copy box, fetched from main and refreshed once a day.
+ * Returns null when GitHub fails or sends anything that isn't the Script, so the page falls
+ * back to a link instead of offering a bad copy.
+ */
+export async function loadScriptSource(fetchFn: typeof fetch = fetch): Promise<string | null> {
+  try {
+    const res = await fetchFn(SCRIPT_RAW_URL, { next: { revalidate: 86400 } } as RequestInit);
+    if (!res.ok) return null;
+    const text = await res.text();
+    return text.startsWith("/**") && text.includes("Google Ads Program Audit") && /\bfunction main\(/.test(text)
+      ? text
+      : null;
+  } catch {
+    return null;
+  }
+}
