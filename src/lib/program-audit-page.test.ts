@@ -160,3 +160,50 @@ test("the audit page carries no price, no em dashes, and spells out CRM first", 
   assert.ok(first > 0, "CRM is mentioned");
   assert.match(text.slice(first - 40, first + 4), /customer relationship management \(CRM/i);
 });
+
+// The Google Ads Script version: Preview only, and the consent prompt
+// explained before the reader meets it.
+function scriptSection(text: string): string {
+  const start = text.indexOf("Run it as a Google Ads Script");
+  assert.ok(start >= 0, "no 'Run it as a Google Ads Script' section");
+  return text.slice(start);
+}
+
+test("the Script section gives the steps: Scripts menu, name, paste, Authorize, Preview, Logs", async () => {
+  const s = scriptSection(await pageText(AUDIT));
+  for (const step of [
+    /Tools → Bulk actions → Scripts/,
+    /\+ New script/,
+    /Program Audit \(read-only\)/,
+    /Authorize/,
+    /Preview/,
+    /Logs/,
+  ]) {
+    assert.match(s, step);
+  }
+  assert.match(
+    s,
+    /href=\{SCRIPT_FILE\}/,
+    "paste step links to the script file",
+  );
+  const file = (await pageText(AUDIT)).match(/SCRIPT_FILE = "([^"]+)"/)?.[1] ?? "";
+  assert.match(file, /^https:\/\/github\.com\/mharnett\/mcp-google-ads\/blob\/.+\.gs$/);
+});
+
+test("the Script section says Preview, never Run", async () => {
+  const s = scriptSection(await pageText(AUDIT));
+  assert.match(s, /click Preview, never Run/i);
+  assert.match(s, /Preview mode cannot apply changes/i);
+});
+
+test("the consent warning quotes Google's prompt and comes before the Authorize step", async () => {
+  const s = scriptSection(await pageText(AUDIT));
+  const quote = s.indexOf('"See, edit, create, and delete your Google Ads accounts and data"');
+  assert.ok(quote >= 0, "quotes the consent prompt verbatim");
+  assert.match(s, /every Google Ads script gets the same permission/i);
+  assert.match(s, /the code only reads/i);
+  assert.match(s, /check it yourself/i);
+  const authorizeStep = s.search(/Click Authorize/);
+  assert.ok(authorizeStep > 0, "an Authorize step");
+  assert.ok(quote < authorizeStep, "warning comes before the Authorize step");
+});

@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, ShieldCheck, Terminal } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Code,
+  ShieldCheck,
+  Terminal,
+  TriangleAlert,
+} from "lucide-react";
 import { INSTALL_CMD, setupChecks } from "@/lib/program-audit";
 
 const NAME = "Google Ads Program Audit";
@@ -11,6 +19,9 @@ const DESCRIPTION =
 const REPO = "https://github.com/mharnett/mcp-google-ads";
 const SKILL_FOLDER =
   "https://github.com/mharnett/mcp-google-ads/tree/main/skills/google-ads-program-audit";
+// TODO: repoint to main once mharnett/mcp-google-ads#163 merges.
+const SCRIPT_FILE =
+  "https://github.com/mharnett/mcp-google-ads/blob/feat/program-audit-script-draft/skills/google-ads-program-audit/script/program-audit-draft.gs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/tools/google-ads-program-audit" },
@@ -234,6 +245,91 @@ export default function GoogleAdsProgramAuditPage() {
             <span className="italic text-foreground">
               &ldquo;Why isn&apos;t our Google Ads working?&rdquo;
             </span>
+          </li>
+        </ol>
+      </div>
+
+      {/* Run it as a Google Ads Script */}
+      <div className="mb-12 rounded-xl border border-border bg-muted/40 p-6 sm:p-7">
+        <div className="flex items-center gap-2">
+          <Code className="h-4 w-4 text-primary" />
+          <h2 className="text-lg font-semibold">Run it as a Google Ads Script</h2>
+        </div>
+        <p className="mt-1 text-sm text-muted-foreground">
+          No Claude Code and no Google Cloud project. You paste one script into
+          the account and read what it finds. It covers part of the setup
+          checks so far, starting with what the bidder is trained on and
+          auto-applied recommendations. For the full audit, use the Claude Code
+          version above.
+        </p>
+
+        <div className="mt-5 flex items-start gap-3 rounded-lg border border-border bg-background p-4">
+          <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+          <div className="text-sm leading-relaxed text-muted-foreground">
+            <p className="font-medium text-foreground">
+              Before you start: Google will ask for edit access.
+            </p>
+            <p className="mt-1">
+              When you authorize the script, Google asks to{" "}
+              <span className="text-foreground">
+                &ldquo;See, edit, create, and delete your Google Ads accounts
+                and data&rdquo;
+              </span>
+              . That isn&apos;t this script asking for more. Every Google Ads
+              script gets the same permission.
+            </p>
+            <p className="mt-2">
+              Two things keep your account safe. Preview mode cannot apply
+              changes. And the code only reads. You can check it yourself
+              before you paste it.
+            </p>
+          </div>
+        </div>
+
+        <ol className="mt-5 space-y-4 text-sm text-muted-foreground">
+          <li>
+            <span className="font-medium text-foreground">1.</span> Open the
+            client account, not a manager account. Go to{" "}
+            <span className="font-medium text-foreground">
+              Tools → Bulk actions → Scripts
+            </span>{" "}
+            and click{" "}
+            <span className="font-medium text-foreground">+ New script</span>.
+          </li>
+          <li>
+            <span className="font-medium text-foreground">2.</span> Name it{" "}
+            <span className="font-medium text-foreground">
+              Program Audit (read-only)
+            </span>
+            . Google shows that name on the permission screen. Left blank, it
+            says &ldquo;Unnamed script&rdquo;.
+          </li>
+          <li>
+            <span className="font-medium text-foreground">3.</span> Paste in{" "}
+            <a
+              href={SCRIPT_FILE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-foreground underline underline-offset-2"
+            >
+              the script
+            </a>
+            , replacing what&apos;s in the editor.
+          </li>
+          <li>
+            <span className="font-medium text-foreground">4.</span>{" "}
+            Click Authorize. The editor says scripts must be authorized before they
+            can make changes. This one doesn&apos;t make any, but Google asks
+            every script the same way.
+          </li>
+          <li>
+            <span className="font-medium text-foreground">5.</span> Click
+            Preview, never Run.
+          </li>
+          <li>
+            <span className="font-medium text-foreground">6.</span> Open{" "}
+            <span className="font-medium text-foreground">Logs</span>. Each
+            check reads OK, Flag or Can&apos;t tell, with the evidence under it.
           </li>
         </ol>
       </div>
