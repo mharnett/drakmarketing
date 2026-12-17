@@ -64,6 +64,25 @@ export default async function ToolsPage() {
               </CardContent>
             </Card>
           </Link>
+          <Link href="/tools/google-ads-program-audit">
+            <Card className="group h-full transition-shadow hover:shadow-md">
+              <CardContent className="flex h-full flex-col gap-3 p-6">
+                <div className="flex items-start justify-between">
+                  <h3 className="font-semibold tracking-tight transition-colors group-hover:text-primary">
+                    Google Ads Program Audit
+                  </h3>
+                  <Badge variant="secondary" className="ml-2 shrink-0">
+                    Script
+                  </Badge>
+                </div>
+                <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
+                  A read-only Google Ads Script that audits a stalled
+                  business-to-business (B2B) program. Setup before assets, and
+                  a plain summary of what to fix first.
+                </p>
+              </CardContent>
+            </Card>
+          </Link>
         </div>
       </div>
     </section>
