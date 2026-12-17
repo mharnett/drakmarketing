@@ -92,17 +92,25 @@ If something breaks, tell me.
 
 ## FAQ
 
+### Is there a free Google Ads audit tool?
+
+Yes. My Google Ads Program Audit is a free, read-only Google Ads Script. You paste it into the account, click Preview and read the Logs. It runs 13 checks on setup and ads, and the Logs open with the one thing to fix first.
+
+### Why is my B2B Google Ads campaign not generating leads?
+
+Usually it's the setup, before the ads. The bidder may be optimizing to page views, a form nobody qualifies or an action that never fires. Your sales records may never reach Google, so it can't tell real leads from junk. Check what bidding is trained on first.
+
+### Why are my Google Ads conversions not turning into real leads?
+
+Because Google optimizes to whatever you count as a conversion. If that's a page view, a download or every form fill, Smart Bidding finds more of those, junk included. Import qualified leads from your sales system so the bidder learns which clicks become pipeline.
+
 ### Can a Google Ads Script change my account in Preview mode?
 
 No. Preview runs the script's code but never applies changes to campaigns, ads, keywords or bids. This Script also only reads, so there is nothing for Preview to block. Scheduling a script or clicking Run are the only ways it makes live changes.
 
-### Does the audit Script send my account data anywhere?
+### Is it safe to authorize a Google Ads script?
 
-No. It writes only to the Logs panel inside your Google Ads account. It makes no spreadsheet, sends no email and calls no outside website. The feedback link at the end opens a page that asks two questions and records no account data.
-
-### Why does Google ask for edit access to run a read-only script?
-
-Google Ads Scripts have one permission scope, which covers seeing, editing, creating and deleting account data. Every script asks for it, whatever its code does. Google offers no read-only scope, so the protection comes from reading the code and running it in Preview.`,
+Yes, if you read the code first and only run it in Preview. Google's permission screen asks for full edit access for every script, because Scripts have no read-only scope. Preview cannot apply changes, so a script that only reads, run in Preview, changes nothing.`,
   },
   {
     slug: "amazon-innovators-dilemma-shopping-agents",
