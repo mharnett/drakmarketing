@@ -105,7 +105,7 @@ test("a post without an FAQ section emits BlogPosting only", () => {
 
 // ---- The FAQs on the three posts drakmarketing#23 rewrote. ----
 
-const FAQ_POSTS = ["dont-decide-from-one-week", "object-oriented-task-management", "meta-incrementality-two-mcps"];
+const FAQ_POSTS = ["dont-decide-from-one-week", "object-oriented-task-management", "meta-incrementality-two-mcps", "status-filters-hide-spend"];
 
 function post(slug: string): BlogPost {
   const p = blogPosts.find((x) => x.slug === slug);
@@ -168,4 +168,10 @@ for (const slug of FAQ_POSTS) {
 
 test("numbersIn reads numbers as the post writes them", () => {
   assert.deepEqual(numbersIn("CPA moves 20-30% in B2B, 2.5× over 8 weeks, 7-day-click"), ["20", "30%", "2.5", "8", "7"]);
+});
+
+// FAQ questions are cold queries: what someone asks before seeing the post (docs/blog-aeo-guide.md rule 4).
+test("no FAQ question presupposes the post's own terms", () => {
+  const p = post("object-oriented-task-management");
+  for (const f of emittedFaq(p)) assert.doesNotMatch(f.question, /open questions/i, f.question);
 });

@@ -335,7 +335,21 @@ If your numbers don't match billing, look for a status filter on a date-ranged q
 
 - [Google's PR](https://github.com/googleads/google-ads-mcp/pull/146)
 - [adloop's PR](https://github.com/kLOsk/adloop/pull/128)
-- [The rule: PMG-004](https://github.com/mharnett/paid-media-agent-guardrails/blob/main/rules/PMG-004-dont-filter-history-on-status.md)`,
+- [The rule: PMG-004](https://github.com/mharnett/paid-media-agent-guardrails/blob/main/rules/PMG-004-dont-filter-history-on-status.md)
+
+## FAQ
+
+### Why doesn't my Google Ads report match my billing?
+
+Often because the report filters on campaign status. Status is today's value, so a campaign removed mid-month drops out of the report along with the spend and conversions it had during the range. Remove the status filter, then drop zero-impression rows instead.
+
+### Does pausing a Google Ads campaign remove its spend from reports?
+
+Not from Google's records, but often from your report. Paused and removed campaigns keep their history. A report or query that filters on enabled campaigns leaves that spend out, so CPA looks better than it was and the total won't match billing.
+
+### Why does my AI agent report lower Google Ads spend than the account shows?
+
+It probably filtered the query on campaign status, because so many example queries do. That drops campaigns paused or removed since, with their spend. Tell the agent not to filter historical metrics on status, and to drop zero-impression rows after the query instead.`,
   },
   {
     slug: "dont-decide-from-one-week",
@@ -786,9 +800,9 @@ It's the outputs the task has to produce, written specifically enough to check. 
 
 Put a read-only check in the task before the agent starts, and say what it returns when the task is done. For a keyword change, query those keywords. It passes when every one is enabled on the right URL. The agent can run it, and so can I.
 
-### What are open questions in an AI agent task?
+### How do I stop an AI agent from guessing when a task is unclear?
 
-They're the inputs you haven't given the agent yet. The list has to be empty before the agent starts, because an agent can't ask what you meant. It just guesses. Every imprecise task I handed one went off the rails.`,
+List the inputs you haven't given it yet as open questions, and don't start the agent until that list is empty. An agent can't ask what you meant. It just guesses. Every imprecise task I handed one went off the rails.`,
   },
 ];
 
