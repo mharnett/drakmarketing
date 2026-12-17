@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { tools } from "./tools-data.ts";
 
@@ -38,10 +38,22 @@ function toolRoutes(): string[] {
   return routes;
 }
 
-test("every /tools page route is in the sitemap", async () => {
+// A page that opts out of indexing (robots: { index: false }) stays out.
+function isNoindex(route: string): boolean {
+  const rel = route.replace(/^\/tools\/?/, "");
+  const file = new URL(`${rel ? `${rel}/` : ""}page.tsx`, TOOLS_DIR);
+  return existsSync(file) && /robots:\s*\{\s*index:\s*false/.test(readFileSync(file, "utf8"));
+}
+
+test("every indexable /tools page route is in the sitemap; noindex pages are not", async () => {
   const { default: sitemap } = await import("../app/sitemap.ts");
   const urls = new Set(sitemap().map((e) => e.url));
-  const routes = toolRoutes();
+  const all = toolRoutes();
+  const hidden = all.filter(isNoindex);
+  assert.ok(hidden.includes("/tools/google-ads-program-audit/feedback"), "feedback page is noindex");
+  const listed = hidden.filter((r) => urls.has(`${BASE}${r}`));
+  assert.deepEqual(listed, [], "noindex pages listed in the sitemap");
+  const routes = all.filter((r) => !isNoindex(r));
   assert.ok(routes.includes("/tools"), "found the /tools index page");
   assert.ok(routes.includes("/tools/google-ads"), "expanded the [slug] route");
   const missing = routes.filter((r) => !urls.has(`${BASE}${r}`));

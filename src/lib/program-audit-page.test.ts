@@ -345,3 +345,20 @@ test("the /tools card leads with the Script and promises no theory to everyone",
   assert.match(blurb, /Google Ads Script/);
   assert.doesNotMatch(blurb, /theory/i);
 });
+
+// Follow-up: the Script's SUMMARY ends with a link to the feedback page, and
+// the page's two outbound calls send GA4 events (names only, no free text).
+
+test("the Script section links the feedback page: after you run it, tell me if it helped", async () => {
+  const b = await body();
+  const s = b.slice(h2(b, "Run it as a Google Ads Script"), h2(b, "What it checks"));
+  assert.ok(s.includes('href="/tools/google-ads-program-audit/feedback"'), "link to the feedback page");
+  assert.match(s, /After you run it, tell me if it helped/);
+});
+
+test("the script link and the /contact call send their GA4 events through TrackedLink", async () => {
+  const b = await body();
+  assert.match(b, /<TrackedLink[^>]*href=\{SCRIPT_FILE\}[^>]*event="audit_script_link_click"/);
+  assert.match(b, /<TrackedLink[^>]*href="\/contact"[^>]*event="audit_contact_click"/);
+  assert.doesNotMatch(b, /audit_install_copy/, "no copy control on the page, so no copy event");
+});

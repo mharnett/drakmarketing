@@ -10,6 +10,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { INSTALL_CMD, SUMMARY_EXAMPLE, setupChecks } from "@/lib/program-audit";
+import { TrackedLink } from "@/components/tracked-link";
 
 const NAME = "Google Ads Program Audit";
 const SLUG = "/tools/google-ads-program-audit";
@@ -234,14 +235,15 @@ export default function GoogleAdsProgramAuditPage() {
           </li>
           <li>
             <span className="font-medium text-foreground">3.</span> Paste in{" "}
-            <a
+            <TrackedLink
               href={SCRIPT_FILE}
+              event="audit_script_link_click"
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-foreground underline underline-offset-2"
             >
               the script
-            </a>
+            </TrackedLink>
             , replacing what&apos;s in the editor.
           </li>
           <li>
@@ -271,6 +273,16 @@ export default function GoogleAdsProgramAuditPage() {
         <pre className="mt-2 whitespace-pre-wrap break-words rounded-lg border border-border bg-background px-4 py-3 font-mono text-xs leading-relaxed text-foreground">
           {SUMMARY_EXAMPLE}
         </pre>
+        <p className="mt-5 text-sm text-muted-foreground">
+          After you run it, tell me if it helped.{" "}
+          <Link
+            href="/tools/google-ads-program-audit/feedback"
+            className="font-medium text-foreground underline underline-offset-2"
+          >
+            Two clicks, no account data
+          </Link>
+          .
+        </p>
       </div>
 
       {/* What it checks */}
@@ -373,13 +385,14 @@ export default function GoogleAdsProgramAuditPage() {
           you on a short review call and tell you if I&apos;d change the same
           thing first.
         </p>
-        <Link
+        <TrackedLink
           href="/contact"
+          event="audit_contact_click"
           className="mt-5 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80"
         >
           Set up a short call with Mark
           <ArrowRight className="h-4 w-4" />
-        </Link>
+        </TrackedLink>
       </div>
 
       {/* FAQ */}
