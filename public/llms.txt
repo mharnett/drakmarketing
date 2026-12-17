@@ -20,6 +20,12 @@ A collection of 8 open-source MCP servers with 204 tools:
 - **mcp-reddit-ads** (18 tools): Reddit Ads API v3, targeting, safe-by-default
 - **meta-ads-mcp** (28+ tools): Meta (Facebook/Instagram) advertising
 
+## Google Ads Program Audit
+A free, read-only Google Ads Script that audits a stalled business-to-business (B2B) Google Ads program: 10 setup checks (what the bidder is trained on, whether CRM outcomes reach it, auto-applied recommendations, broad match, Performance Max, location targeting, budget limits and more), then 3 on the ads. Paste it into the account, click Preview, and the Logs open with a plain-English summary of what to fix first. It only reads and sends no data out of the account.
+- Tool page and steps: https://drakmarketing.com/tools/google-ads-program-audit
+- Why and how it works: https://drakmarketing.com/blog/google-ads-program-audit-script
+- Source: https://github.com/mharnett/mcp-google-ads/blob/main/skills/google-ads-program-audit/script/program-audit.gs
+
 ## Blog
 - Index: https://drakmarketing.com/blog
 - Posts by Mark Harnett on paid media measurement, open-source marketing tools and AI agents. Full list: https://drakmarketing.com/sitemap.xml
