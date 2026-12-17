@@ -9,7 +9,7 @@ import {
   Terminal,
   TriangleAlert,
 } from "lucide-react";
-import { INSTALL_CMD, SUMMARY_EXAMPLE, setupChecks } from "@/lib/program-audit";
+import { INSTALL_CMD, SUMMARY_EXAMPLE, setupChecks, summaryLogicalLines } from "@/lib/program-audit";
 import { TrackedLink } from "@/components/tracked-link";
 
 const NAME = "Google Ads Program Audit";
@@ -20,7 +20,6 @@ const DESCRIPTION =
 const REPO = "https://github.com/mharnett/mcp-google-ads";
 const SKILL_FOLDER =
   "https://github.com/mharnett/mcp-google-ads/tree/main/skills/google-ads-program-audit";
-// TODO: repoint to main once mharnett/mcp-google-ads#163 merges.
 const SCRIPT_FILE =
   "https://github.com/mharnett/mcp-google-ads/blob/main/skills/google-ads-program-audit/script/program-audit.gs";
 
@@ -270,9 +269,23 @@ export default function GoogleAdsProgramAuditPage() {
           Here is what the top of the Logs looks like, from a made-up account.
           Yours will name your own campaigns and conversion actions.
         </p>
-        <pre className="mt-2 whitespace-pre-wrap break-words rounded-lg border border-border bg-background px-4 py-3 font-mono text-xs leading-relaxed text-foreground">
-          {SUMMARY_EXAMPLE}
-        </pre>
+        <div className="mt-2 rounded-lg border border-border bg-background px-4 py-3 font-mono text-xs leading-relaxed text-foreground">
+          {summaryLogicalLines(SUMMARY_EXAMPLE).map((l, i) =>
+            l.text ? (
+              <div
+                key={i}
+                className="break-words"
+                style={{ paddingLeft: `${l.indent + 4}ch`, textIndent: "-4ch" }}
+              >
+                {l.text}
+              </div>
+            ) : (
+              <div key={i} aria-hidden="true">
+                &nbsp;
+              </div>
+            ),
+          )}
+        </div>
         <p className="mt-5 text-sm text-muted-foreground">
           After you run it, tell me if it helped.{" "}
           <Link

@@ -79,3 +79,25 @@ export const SUMMARY_EXAMPLE = [
   "DETAILS",
   "CHECK 2.1 What the bidder is trained on ...",
 ].join("\n");
+
+/**
+ * Undo the Script's 90-column wrap: join each continuation line (indented exactly 4 deeper
+ * than the line it continues, and not a new bullet, Do or If-it-works line) back onto its
+ * line, so the page can let the browser wrap to the box width. A URL the Script broke
+ * before ? or & rejoins with no space.
+ */
+export function summaryLogicalLines(text: string): { indent: number; text: string }[] {
+  const out: { indent: number; text: string }[] = [];
+  let base = -1;
+  for (const line of text.split("\n")) {
+    const indent = /^ */.exec(line)![0].length;
+    const rest = line.slice(indent);
+    if (out.length && rest && base >= 0 && indent === base + 4 && !/^(- |Do: |If it works: )/.test(rest)) {
+      out[out.length - 1].text += (/^[?&]\S/.test(rest) ? "" : " ") + rest;
+    } else {
+      out.push({ indent, text: rest });
+      base = rest ? indent : -1;
+    }
+  }
+  return out;
+}

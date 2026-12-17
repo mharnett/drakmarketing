@@ -288,8 +288,8 @@ test("the Script section tells the reader to read the SUMMARY and shows an examp
   const b = await body();
   const s = b.slice(h2(b, "Run it as a Google Ads Script"), h2(b, "What it checks"));
   assert.match(s, /SUMMARY at the top of the Logs/);
-  assert.match(s, /\{SUMMARY_EXAMPLE\}/, "renders the shared example block");
-  assert.match(s, /whitespace-pre-wrap/, "example block wraps");
+  assert.match(s, /summaryLogicalLines\(SUMMARY_EXAMPLE\)/, "renders the shared example block");
+  assert.match(s, /textIndent: "-4ch"/, "continuations hang-indent when the browser wraps them");
   assert.match(s, /made-up account/i, "example is labelled as made up");
 });
 
@@ -367,4 +367,42 @@ test("the script link and the /contact call send their GA4 events through Tracke
   assert.match(b, /<TrackedLink[^>]*href=\{SCRIPT_FILE\}[^>]*event="audit_script_link_click"/);
   assert.match(b, /<TrackedLink[^>]*href="\/contact"[^>]*event="audit_contact_click"/);
   assert.doesNotMatch(b, /audit_install_copy/, "no copy control on the page, so no copy event");
+});
+
+test("summaryLogicalLines undoes the Script's 90-column wrap so the browser can wrap to the box", () => {
+  const fn = (lib as Record<string, unknown>).summaryLogicalLines as
+    | ((text: string) => { indent: number; text: string }[])
+    | undefined;
+  assert.equal(typeof fn, "function", "program-audit exports summaryLogicalLines");
+  const lines = fn!(lib.SUMMARY_EXAMPLE as string);
+  const at = (prefix: string) => lines.find((l) => l.text.startsWith(prefix));
+  assert.deepEqual(at("Fix this first:"), {
+    indent: 0,
+    text: "Fix this first: Bidding is trained on 'Page View', a light action such as a page view or download, not a lead.",
+  });
+  assert.deepEqual(at("If it works:"), {
+    indent: 4,
+    text: "If it works: reported conversions drop while real leads hold or rise; judge cost per lead over 6+ weeks, not week to week.",
+  });
+  assert.deepEqual(at("- Google auto-applies"), {
+    indent: 4,
+    text: "- Google auto-applies 'campaign budget' changes, which alter targeting, bidding or spend without review.",
+  });
+  assert.equal(at("Looks fine:")?.indent, 0);
+  assert.match(at("Looks fine:")!.text, /Landing pages and tracking, Budget, Ad copy/);
+  assert.deepEqual(at("Did this help?"), {
+    indent: 0,
+    text: "Did this help? Tell me in two clicks: https://drakmarketing.com/tools/google-ads-program-audit/feedback?v=1",
+  });
+  assert.ok(lines.some((l) => l.text === ""), "keeps the blank line before DETAILS");
+  // A URL the Script broke before ? or & rejoins with no space.
+  assert.deepEqual(fn!("  Evidence: https://x.com/a?b=1\n      &c=2 more"), [
+    { indent: 2, text: "Evidence: https://x.com/a?b=1&c=2 more" },
+  ]);
+});
+
+test("the page renders the example as logical lines, not the 90-column text in a <pre>", async () => {
+  const text = await pageText(AUDIT);
+  assert.match(text, /summaryLogicalLines\(SUMMARY_EXAMPLE\)/);
+  assert.doesNotMatch(text, /\{SUMMARY_EXAMPLE\}/, "no raw pre-wrapped example");
 });
