@@ -501,7 +501,8 @@ test("llms.txt lists the audit Script with its tool page and the blog post", asy
   const txt = await readFile(new URL("../../public/llms.txt", import.meta.url), "utf8");
   const at = txt.indexOf("Google Ads Program Audit");
   assert.ok(at >= 0, "llms.txt names the Google Ads Program Audit");
-  const entry = txt.slice(at, at + 600);
+  const end = txt.indexOf("\n## ", at);
+  const entry = txt.slice(at, end < 0 ? undefined : end);
   assert.match(entry, /https:\/\/drakmarketing\.com\/tools\/google-ads-program-audit\b/);
   assert.match(entry, /https:\/\/drakmarketing\.com\/blog\/google-ads-program-audit-script\b/);
   assert.match(entry, /read-only/i);
