@@ -496,3 +496,13 @@ test("the Script steps say what the Authorize window asks for: pick the account,
   assert.match(s, /click Allow/i);
   assert.match(s, /says Done/i, "tells the reader when Preview has finished");
 });
+
+test("llms.txt lists the audit Script with its tool page and the blog post", async () => {
+  const txt = await readFile(new URL("../../public/llms.txt", import.meta.url), "utf8");
+  const at = txt.indexOf("Google Ads Program Audit");
+  assert.ok(at >= 0, "llms.txt names the Google Ads Program Audit");
+  const entry = txt.slice(at, at + 600);
+  assert.match(entry, /https:\/\/drakmarketing\.com\/tools\/google-ads-program-audit\b/);
+  assert.match(entry, /https:\/\/drakmarketing\.com\/blog\/google-ads-program-audit-script\b/);
+  assert.match(entry, /read-only/i);
+});
