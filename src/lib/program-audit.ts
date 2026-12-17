@@ -51,24 +51,30 @@ export const setupChecks: { title: string; body: string }[] = [
   },
 ];
 
-// An illustrative top of the Script's Logs, for the page. A made-up account:
-// generic names, no figures. Same shape as the Script's SUMMARY, lines kept
-// within the Script's 90-column wrap.
+// The top of the Script's Logs for a made-up account, as the Script prints it
+// (mcp-google-ads#166, SCRIPT_VERSION 1, run against a fake account: generic
+// names, one made-up spend figure). Lines are the Script's own 90-column wrap.
 export const SUMMARY_EXAMPLE = [
   "SUMMARY",
-  "Fix this first: NB Search - Core bids on Page View, so the bidder learns from",
-  "visitors, not from the people who ask for a demo.",
-  "    Do: make Demo Request the only Primary conversion action and set Page View to",
-  "    Secondary.",
-  "    If it works: Demo Request conversions should rise and cost per Demo Request",
-  "    should fall, read over 6+ weeks.",
+  "Fix this first: Bidding is trained on 'Page View', a light action such as a page view or",
+  "    download, not a lead.",
+  "    Do: set 'Page View' to Secondary so bidding stops chasing it.",
+  "    If it works: reported conversions drop while real leads hold or rise; judge cost per",
+  "        lead over 6+ weeks, not week to week.",
   "Also flagged:",
-  "    - Search Partners is on in NB Search - Core.",
-  "    - Auto-applied recommendations are on.",
+  "    - Google auto-applies 'campaign budget' changes, which alter targeting, bidding or",
+  "        spend without review.",
+  "    - 'NB Search - Core' spent 85.00 USD on Search Partners sites with no conversions.",
   "Check by hand:",
-  "    - Whether your sales records reach Google Ads. The Script can't see them.",
-  "    - Whether each landing page repeats what its ad promised.",
-  "Looks fine: Location targeting, Budget limits, Negatives",
+  "    - Offer: read your top search terms against the pages they land on: does each page",
+  "        offer what the search asked for?",
+  "    - Brand vs non-brand split, and qualified customer relationship management (CRM) leads",
+  "        by campaign: read these in your search terms and your CRM.",
+  "Looks fine: CRM results reaching Google, CRM upload health, Broad match and negative",
+  "    keywords, Performance Max and AI Max, Location targeting, Landing pages and tracking,",
+  "    Budget, Ad copy (expected click-through rate), Landing page experience.",
+  "Did this help? Tell me in two clicks:",
+  "    https://drakmarketing.com/tools/google-ads-program-audit/feedback?v=1",
   "",
   "DETAILS",
   "CHECK 2.1 What the bidder is trained on ...",

@@ -299,7 +299,7 @@ test("SUMMARY_EXAMPLE has the Script's SUMMARY shape, fits 90 columns, and is ma
   const lines = (ex as string).split("\n");
   assert.equal(lines[0], "SUMMARY");
   assert.match(lines[1], /^Fix this first: .+/);
-  const order = ["    Do: ", "    If it works: ", "Also flagged:", "Check by hand:", "Looks fine: ", "DETAILS"];
+  const order = ["    Do: ", "    If it works: ", "Also flagged:", "Check by hand:", "Looks fine: ", "Did this help? ", "DETAILS"];
   let last = 0;
   for (const marker of order) {
     const at = lines.findIndex((l, i) => i > last && l.startsWith(marker));
@@ -308,10 +308,16 @@ test("SUMMARY_EXAMPLE has the Script's SUMMARY shape, fits 90 columns, and is ma
   }
   assert.match(ex as string, /6\+ weeks/, "If it works names a 6+ week read");
   for (const l of lines) assert.ok(l.length <= 90, `line over 90 columns: ${l}`);
-  assert.match(ex as string, /Demo Request/);
+  assert.match(ex as string, /Page View/);
   assert.match(ex as string, /NB Search - Core/);
-  assert.doesNotMatch(ex as string, /\d+(\.\d+)?%|\$\d|\b\d{2,}\b/, "no numbers that read as real results");
-  assert.doesNotMatch(ex as string, /Forcepoint|Neon One|Drak/i, "no real client names");
+  // The feedback line the Script prints: a fixed link to this site's feedback page, version only.
+  assert.ok(
+    lines.includes("    https://drakmarketing.com/tools/google-ads-program-audit/feedback?v=1"),
+    "ends with the Script's fixed feedback link",
+  );
+  assert.doesNotMatch(ex as string, /\d+(\.\d+)?%|\$\d/, "no percentages or dollar figures that read as real results");
+  const prose = lines.filter((l) => !l.includes("https://")).join("\n");
+  assert.doesNotMatch(prose, /Forcepoint|Neon One|Drak/i, "no real client names");
   assert.doesNotMatch(ex as string, /—/, "no em dashes");
 });
 
