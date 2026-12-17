@@ -21,7 +21,7 @@ const SKILL_FOLDER =
   "https://github.com/mharnett/mcp-google-ads/tree/main/skills/google-ads-program-audit";
 // TODO: repoint to main once mharnett/mcp-google-ads#163 merges.
 const SCRIPT_FILE =
-  "https://github.com/mharnett/mcp-google-ads/blob/feat/program-audit-script-draft/skills/google-ads-program-audit/script/program-audit.gs";
+  "https://github.com/mharnett/mcp-google-ads/blob/main/skills/google-ads-program-audit/script/program-audit.gs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/tools/google-ads-program-audit" },

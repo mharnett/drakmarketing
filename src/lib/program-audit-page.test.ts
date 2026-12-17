@@ -187,7 +187,11 @@ test("the Script section gives the steps: Scripts menu, name, paste, Authorize, 
     "paste step links to the script file",
   );
   const file = (await pageText(AUDIT)).match(/SCRIPT_FILE = "([^"]+)"/)?.[1] ?? "";
-  assert.match(file, /^https:\/\/github\.com\/mharnett\/mcp-google-ads\/blob\/.+\.gs$/);
+  assert.match(
+    file,
+    /^https:\/\/github\.com\/mharnett\/mcp-google-ads\/blob\/main\/.+\.gs$/,
+    "links the merged script on main, not a PR branch",
+  );
   assert.match(
     file,
     /\/skills\/google-ads-program-audit\/script\/program-audit\.gs$/,
