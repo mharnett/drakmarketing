@@ -50,3 +50,26 @@ export const setupChecks: { title: string; body: string }[] = [
     body: "Too little budget for the bidder to learn, or spread over too many campaigns.",
   },
 ];
+
+// An illustrative top of the Script's Logs, for the page. A made-up account:
+// generic names, no figures. Same shape as the Script's SUMMARY, lines kept
+// within the Script's 90-column wrap.
+export const SUMMARY_EXAMPLE = [
+  "SUMMARY",
+  "Fix this first: NB Search - Core bids on Page View, so the bidder learns from",
+  "visitors, not from the people who ask for a demo.",
+  "    Do: make Demo Request the only Primary conversion action and set Page View to",
+  "    Secondary.",
+  "    If it works: Demo Request conversions should rise and cost per Demo Request",
+  "    should fall, read over 6+ weeks.",
+  "Also flagged:",
+  "    - Search Partners is on in NB Search - Core.",
+  "    - Auto-applied recommendations are on.",
+  "Check by hand:",
+  "    - Whether your sales records reach Google Ads. The Script can't see them.",
+  "    - Whether each landing page repeats what its ad promised.",
+  "Looks fine: Location targeting, Budget limits, Negatives",
+  "",
+  "DETAILS",
+  "CHECK 2.1 What the bidder is trained on ...",
+].join("\n");

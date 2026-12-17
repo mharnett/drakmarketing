@@ -72,13 +72,13 @@ export default async function ToolsPage() {
                     Google Ads Program Audit
                   </h3>
                   <Badge variant="secondary" className="ml-2 shrink-0">
-                    Skill
+                    Script
                   </Badge>
                 </div>
                 <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
-                  Audit a stalled business-to-business (B2B) Google Ads
-                  program. Setup before assets, read-only, and it ends in a
-                  theory of what to change next.
+                  A read-only Google Ads Script that audits a stalled
+                  business-to-business (B2B) program. Setup before assets, and
+                  a plain summary of what to fix first.
                 </p>
               </CardContent>
             </Card>

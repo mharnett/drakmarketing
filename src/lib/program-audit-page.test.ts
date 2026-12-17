@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { INSTALL_CMD, setupChecks } from "./program-audit.ts";
+import * as lib from "./program-audit.ts";
 
 // JSX wraps sentences across lines and escapes apostrophes, so compare the
 // page source as one line of plain text.
@@ -221,4 +222,126 @@ test("the consent warning quotes Google's prompt and comes before the Authorize 
   const authorizeStep = s.search(/Click Authorize/);
   assert.ok(authorizeStep > 0, "an Authorize step");
   assert.ok(quote < authorizeStep, "warning comes before the Authorize step");
+});
+
+// Mark's 12-17 feedback: lead with the Script, then the Claude Code install,
+// then the call to Mark. The Script's Logs open with a plain SUMMARY, so the
+// page shows one and stops promising everyone a one-paragraph theory.
+
+// The rendered component only, so constants above it can't satisfy an order check.
+async function body(): Promise<string> {
+  const text = await pageText(AUDIT);
+  return text.slice(text.indexOf("export default function"));
+}
+
+function h2(text: string, heading: string): number {
+  const at = text.search(new RegExp(`<h2[^>]*>\\s*${heading}\\s*</h2>`));
+  assert.ok(at >= 0, `no <h2> "${heading}"`);
+  return at;
+}
+
+test("sections run Script, then Claude Code install, then the call to Mark, then FAQ", async () => {
+  const b = await body();
+  const script = h2(b, "Run it as a Google Ads Script");
+  const checks = h2(b, "What it checks");
+  const install = h2(b, "Want the full audit and a written theory\\?");
+  const contact = h2(b, "Want a second read\\?");
+  const faq = h2(b, "Frequently Asked Questions");
+  assert.ok(script < checks, "Script section comes before What it checks");
+  assert.ok(script < install, "Script section comes before the Claude Code install");
+  assert.ok(install < contact, "Claude Code install comes before the call to Mark");
+  assert.ok(contact < faq, "call to Mark comes before the FAQ");
+  assert.ok(b.indexOf('href="/contact"') > contact, "the /contact link sits in the call to Mark");
+  assert.ok(h2(b, "Who it's for") < script, "who it's for stays above the Script");
+});
+
+test("the hero's primary call is the Script: about 5 minutes, no install", async () => {
+  const b = await body();
+  const hero = b.slice(b.indexOf("<h1"), h2(b, "Who it's for"));
+  assert.match(hero, /Run it in your account in about 5 minutes, no install/);
+  assert.match(hero, /href="#run-as-script"/, "hero button jumps to the Script section");
+  assert.match(hero, /Read-only/, "read-only badge in the hero");
+  assert.match(b, /id="run-as-script"/, "Script section carries the anchor");
+});
+
+test("the description and hero don't promise the Script user a one-paragraph theory", async () => {
+  const text = await pageText(AUDIT);
+  const desc = text.match(/const DESCRIPTION = "([^"]+)"/)?.[1] ?? "";
+  assert.ok(desc.length > 0, "DESCRIPTION found");
+  assert.match(desc, /Google Ads Script/, "description leads with the Script");
+  assert.match(desc, /fix first/i, "description promises the plain fix-first summary");
+  assert.doesNotMatch(desc, /theory|paragraph/i, "description promises no theory paragraph");
+  const b = await body();
+  const hero = b.slice(b.indexOf("<h1"), h2(b, "Who it's for"));
+  assert.doesNotMatch(hero, /one stated theory|one paragraph|single paragraph/i);
+});
+
+test("the one-paragraph theory is credited to the Claude Code version", async () => {
+  const b = await body();
+  const install = b.slice(h2(b, "Want the full audit and a written theory\\?"), h2(b, "Want a second read\\?"));
+  assert.match(install, /Claude Code/);
+  assert.match(install, /one paragraph/i);
+  assert.match(install, /Run it on your account/, "the install steps keep their heading");
+});
+
+test("the Script section tells the reader to read the SUMMARY and shows an example", async () => {
+  const b = await body();
+  const s = b.slice(h2(b, "Run it as a Google Ads Script"), h2(b, "What it checks"));
+  assert.match(s, /SUMMARY at the top of the Logs/);
+  assert.match(s, /\{SUMMARY_EXAMPLE\}/, "renders the shared example block");
+  assert.match(s, /whitespace-pre-wrap/, "example block wraps");
+  assert.match(s, /made-up account/i, "example is labelled as made up");
+});
+
+test("SUMMARY_EXAMPLE has the Script's SUMMARY shape, fits 90 columns, and is made up", () => {
+  const ex = (lib as Record<string, unknown>).SUMMARY_EXAMPLE;
+  assert.equal(typeof ex, "string", "program-audit exports SUMMARY_EXAMPLE");
+  const lines = (ex as string).split("\n");
+  assert.equal(lines[0], "SUMMARY");
+  assert.match(lines[1], /^Fix this first: .+/);
+  const order = ["    Do: ", "    If it works: ", "Also flagged:", "Check by hand:", "Looks fine: ", "DETAILS"];
+  let last = 0;
+  for (const marker of order) {
+    const at = lines.findIndex((l, i) => i > last && l.startsWith(marker));
+    assert.ok(at > last, `"${marker.trim()}" comes after the line before it`);
+    last = at;
+  }
+  assert.match(ex as string, /6\+ weeks/, "If it works names a 6+ week read");
+  for (const l of lines) assert.ok(l.length <= 90, `line over 90 columns: ${l}`);
+  assert.match(ex as string, /Demo Request/);
+  assert.match(ex as string, /NB Search - Core/);
+  assert.doesNotMatch(ex as string, /\d+(\.\d+)?%|\$\d|\b\d{2,}\b/, "no numbers that read as real results");
+  assert.doesNotMatch(ex as string, /Forcepoint|Neon One|Drak/i, "no real client names");
+  assert.doesNotMatch(ex as string, /—/, "no em dashes");
+});
+
+test("the page never asks the visitor to paste or upload logs or account data", async () => {
+  const text = await pageText(AUDIT);
+  assert.doesNotMatch(text, /<textarea|<input|<form|type="file"/i, "no input fields");
+  assert.doesNotMatch(text, /upload/i, "no upload copy on the page");
+  assert.doesNotMatch(
+    text,
+    /(paste|send|share|email)[^.]{0,40}\b(logs?|output|results|account data|summary)\b/i,
+    "no ask to hand over the Logs",
+  );
+});
+
+test("the FAQ output answer covers both: Script SUMMARY, Claude Code tables plus theory", async () => {
+  const text = await pageText(AUDIT);
+  const a = text.match(/q: "What do I get at the end\?", a: "([^"]+)"/)?.[1] ?? "";
+  assert.ok(a.length > 0, "FAQ 'What do I get at the end?' found");
+  assert.match(a, /Script/);
+  assert.match(a, /SUMMARY/);
+  assert.match(a, /Fix this first/);
+  assert.match(a, /Claude Code/);
+  assert.match(a, /table/i);
+  assert.match(a, /one paragraph/i);
+});
+
+test("the /tools card leads with the Script and promises no theory to everyone", async () => {
+  const text = await pageText(TOOLS);
+  const card = text.slice(text.indexOf(`href="${SLUG}"`));
+  const blurb = card.slice(card.indexOf("<p"), card.indexOf("</p>"));
+  assert.match(blurb, /Google Ads Script/);
+  assert.doesNotMatch(blurb, /theory/i);
 });

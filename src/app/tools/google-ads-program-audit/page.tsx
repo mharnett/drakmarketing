@@ -9,12 +9,12 @@ import {
   Terminal,
   TriangleAlert,
 } from "lucide-react";
-import { INSTALL_CMD, setupChecks } from "@/lib/program-audit";
+import { INSTALL_CMD, SUMMARY_EXAMPLE, setupChecks } from "@/lib/program-audit";
 
 const NAME = "Google Ads Program Audit";
 const SLUG = "/tools/google-ads-program-audit";
 const DESCRIPTION =
-  "A Claude Code skill that audits a stalled business-to-business (B2B) Google Ads program. Setup first, then the ads. It ends in one stated theory of what to change next. Read-only.";
+  "A read-only Google Ads Script that audits a stalled business-to-business (B2B) Google Ads program. Setup first, then the ads. Its Logs open with a plain summary of what to fix first.";
 
 const REPO = "https://github.com/mharnett/mcp-google-ads";
 const SKILL_FOLDER =
@@ -47,15 +47,15 @@ const assetChecks = [
 const faqs = [
   {
     q: "Will it change anything in my account?",
-    a: "No. Every check is a read. The server starts read-only and hides every tool that writes unless you set GOOGLE_ADS_MCP_WRITE=true. Don't set it for this.",
+    a: "No. Every check is a read. The Script runs in Preview, which cannot apply changes, and its code only reads. In the Claude Code version, the server starts read-only and hides every tool that writes unless you set GOOGLE_ADS_MCP_WRITE=true. Don't set it for this.",
   },
   {
     q: "What do I need to run it?",
-    a: "Claude Code, and your own Google Cloud project with the Google Ads API enabled, Explorer access to it, and an OAuth client in it. A new project starts at Test access, which only works on test accounts, so apply for Explorer first. The mcp-google-ads README walks through that setup.",
+    a: "For the Script: a login to the Google Ads account that can create scripts. Nothing to install. For the Claude Code version: Claude Code, and your own Google Cloud project with the Google Ads API enabled, Explorer access to it, and an OAuth client in it. A new project starts at Test access, which only works on test accounts, so apply for Explorer first. The mcp-google-ads README walks through that setup.",
   },
   {
     q: "What do I get at the end?",
-    a: "A table per section (OK, Flag or Can't tell, with the evidence) and one paragraph: what's stalling the program, the numbers that show it, the one change to make next, and what should move if it works.",
+    a: "From the Script: a SUMMARY at the top of the Logs. Fix this first, the one change to make, what should move if it works, what else was flagged and what to check by hand. The detail for each check sits under it. From the Claude Code version: a table per section (OK, Flag or Can't tell, with the evidence) and one paragraph: what's stalling the program, the numbers that show it, the one change to make next, and what should move if it works.",
   },
 ];
 
@@ -126,7 +126,7 @@ export default function GoogleAdsProgramAuditPage() {
       <div className="mb-8">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
-            Claude Code skill
+            Google Ads Script
           </span>
           <span className="inline-flex items-center rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">
             Read-only
@@ -136,10 +136,33 @@ export default function GoogleAdsProgramAuditPage() {
         <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
           {DESCRIPTION}
         </p>
+        <a
+          href="#run-as-script"
+          className="mt-6 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80"
+        >
+          Run the Script
+          <ArrowRight className="h-4 w-4" />
+        </a>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Run it in your account in about 5 minutes, no install.
+        </p>
+        <div className="mt-6 flex items-start gap-3 rounded-lg border border-border p-5">
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+          <div>
+            <h2 className="font-semibold">
+              Read-only: nothing in your account changes.
+            </h2>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              Every check is a read. The Script runs in Preview, and the
+              Claude Code version never needs write mode. Any fix it suggests
+              is yours to make, or not.
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Who it's for */}
-      <div className="mb-6 rounded-xl border border-border bg-muted/40 p-6 sm:p-7">
+      <div className="mb-12 rounded-xl border border-border bg-muted/40 p-6 sm:p-7">
         <h2 className="text-lg font-semibold">Who it&apos;s for</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           B2B programs whose Google Ads stalled. Especially in the first 90 days,
@@ -152,105 +175,11 @@ export default function GoogleAdsProgramAuditPage() {
         </p>
       </div>
 
-      {/* Read-only, stated plainly */}
-      <div className="mb-12 flex items-start gap-3 rounded-lg border border-border p-5">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-        <div>
-          <h2 className="font-semibold">
-            Read-only: nothing in your account changes.
-          </h2>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            Every check is a read through the mcp-google-ads server. It starts
-            read-only, and the audit never needs write mode. Any fix it suggests
-            is yours to make, or not.
-          </p>
-        </div>
-      </div>
-
-      {/* What it checks */}
-      <div className="mb-12">
-        <h2 className="mb-2 text-sm font-medium uppercase tracking-wide text-muted-foreground">
-          What it checks
-        </h2>
-        <h3 className="mb-4 mt-6 font-semibold">1. Setup first</h3>
-        <CheckList items={setupChecks} />
-        <h3 className="mb-4 mt-8 font-semibold">2. Then the assets</h3>
-        <CheckList items={assetChecks} />
-        <h3 className="mb-2 mt-8 font-semibold">
-          3. A theory of what to change next
-        </h3>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          Not a list of everything that could be better. One paragraph: the
-          cause, the numbers that show it (campaigns named), the one change to
-          make next, and what should move if it works. If it doesn&apos;t, the
-          next suspect.
-        </p>
-      </div>
-
-      {/* Run it */}
-      <div className="mb-12 rounded-xl border border-border bg-muted/40 p-6 sm:p-7">
-        <div className="flex items-center gap-2">
-          <Terminal className="h-4 w-4 text-primary" />
-          <h2 className="text-lg font-semibold">Run it on your account</h2>
-        </div>
-        <p className="mt-1 text-sm text-muted-foreground">
-          It runs in Claude Code on top of mcp-google-ads, my open-source Model
-          Context Protocol (MCP) server for Google Ads.
-        </p>
-        <ol className="mt-4 space-y-4 text-sm text-muted-foreground">
-          <li>
-            <span className="font-medium text-foreground">1.</span> Set up your
-            own Google Cloud project and enable the Google Ads API in it. That
-            gives it Test access, which only works on test accounts, so apply
-            for Explorer access on the Google Ads API overview page in the
-            project. Review is automated and usually approves it. Then create an
-            OAuth client and a refresh token. The{" "}
-            <a
-              href={`${REPO}#setup`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-foreground underline underline-offset-2"
-            >
-              README setup steps
-            </a>{" "}
-            cover it.
-          </li>
-          <li>
-            <span className="font-medium text-foreground">2.</span> Add the
-            server to Claude Code, with your values in place of the
-            placeholders:
-            <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-all rounded-lg border border-border bg-background px-4 py-3 font-mono text-xs leading-relaxed text-foreground">
-              {INSTALL_CMD}
-            </pre>
-            <span className="mt-2 block">
-              Leave <code className="font-mono">GOOGLE_ADS_MCP_WRITE</code>{" "}
-              unset. That keeps it read-only.
-            </span>
-          </li>
-          <li>
-            <span className="font-medium text-foreground">3.</span> Copy the{" "}
-            <a
-              href={SKILL_FOLDER}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-foreground underline underline-offset-2"
-            >
-              google-ads-program-audit folder
-            </a>{" "}
-            into <code className="font-mono">~/.claude/skills/</code>.
-          </li>
-          <li>
-            <span className="font-medium text-foreground">4.</span> Restart
-            Claude Code and ask:{" "}
-            <span className="italic text-foreground">
-              &ldquo;Why isn&apos;t our Google Ads working?&rdquo;
-            </span>
-          </li>
-        </ol>
-      </div>
-
-      {/* Run it as a Google Ads Script */}
-      <div className="mb-12 rounded-xl border border-border bg-muted/40 p-6 sm:p-7">
+      {/* Run it as a Google Ads Script: the primary path */}
+      <div
+        id="run-as-script"
+        className="mb-12 scroll-mt-24 rounded-xl border border-border bg-muted/40 p-6 sm:p-7"
+      >
         <div className="flex items-center gap-2">
           <Code className="h-4 w-4 text-primary" />
           <h2 className="text-lg font-semibold">Run it as a Google Ads Script</h2>
@@ -258,8 +187,8 @@ export default function GoogleAdsProgramAuditPage() {
         <p className="mt-1 text-sm text-muted-foreground">
           No Claude Code and no Google Cloud project. You paste one script into
           the account and read what it finds. It runs all 13 checks. Where a
-          check needs your sales records, a page load or a human read, the Logs say so
-          instead of guessing. For those, use the Claude Code version above.
+          check needs your sales records, a page load or a human read, the Logs
+          say so instead of guessing.
         </p>
 
         <div className="mt-5 flex items-start gap-3 rounded-lg border border-border bg-background p-4">
@@ -327,18 +256,122 @@ export default function GoogleAdsProgramAuditPage() {
           </li>
           <li>
             <span className="font-medium text-foreground">6.</span> Open{" "}
-            <span className="font-medium text-foreground">Logs</span>. Each
-            check reads OK, Flag or Can&apos;t tell, with the evidence under it.
+            <span className="font-medium text-foreground">Logs</span>{" "}
+            and read the SUMMARY at the top of the Logs. It names the one thing to fix
+            first, the change to make, and what should move if it works. The
+            detail for each check sits under it, marked OK, Flag or Can&apos;t
+            tell.
+          </li>
+        </ol>
+
+        <p className="mt-5 text-sm text-muted-foreground">
+          Here is what the top of the Logs looks like, from a made-up account.
+          Yours will name your own campaigns and conversion actions.
+        </p>
+        <pre className="mt-2 whitespace-pre-wrap break-words rounded-lg border border-border bg-background px-4 py-3 font-mono text-xs leading-relaxed text-foreground">
+          {SUMMARY_EXAMPLE}
+        </pre>
+      </div>
+
+      {/* What it checks */}
+      <div className="mb-12">
+        <h2 className="mb-2 text-sm font-medium uppercase tracking-wide text-muted-foreground">
+          What it checks
+        </h2>
+        <h3 className="mb-4 mt-6 font-semibold">1. Setup first</h3>
+        <CheckList items={setupChecks} />
+        <h3 className="mb-4 mt-8 font-semibold">2. Then the assets</h3>
+        <CheckList items={assetChecks} />
+        <h3 className="mb-2 mt-8 font-semibold">
+          3. A theory of what to change next
+        </h3>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Not a list of everything that could be better. The Script gives you
+          the one thing to fix first. The Claude Code version goes further:
+          the cause, the numbers that show it (campaigns named), the one change
+          to make next, and what should move if it works. If it doesn&apos;t,
+          the next suspect.
+        </p>
+      </div>
+
+      {/* Secondary call: the full audit in Claude Code */}
+      <div
+        id="claude-code"
+        className="mb-12 scroll-mt-24 rounded-xl border border-border bg-muted/40 p-6 sm:p-7"
+      >
+        <h2 className="text-lg font-semibold">
+          Want the full audit and a written theory?
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          The Claude Code version reads what the Script can&apos;t and writes
+          it up as one paragraph: what&apos;s stalling the program, the numbers
+          that show it, the one change to make next, and what should move if it
+          works. It runs on mcp-google-ads, my open-source Model Context
+          Protocol (MCP) server for Google Ads.
+        </p>
+        <div className="mt-5 flex items-center gap-2">
+          <Terminal className="h-4 w-4 text-primary" />
+          <h3 className="font-semibold">Run it on your account in Claude Code</h3>
+        </div>
+        <ol className="mt-4 space-y-4 text-sm text-muted-foreground">
+          <li>
+            <span className="font-medium text-foreground">1.</span> Set up your
+            own Google Cloud project and enable the Google Ads API in it. That
+            gives it Test access, which only works on test accounts, so apply
+            for Explorer access on the Google Ads API overview page in the
+            project. Review is automated and usually approves it. Then create an
+            OAuth client and a refresh token. The{" "}
+            <a
+              href={`${REPO}#setup`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-foreground underline underline-offset-2"
+            >
+              README setup steps
+            </a>{" "}
+            cover it.
+          </li>
+          <li>
+            <span className="font-medium text-foreground">2.</span> Add the
+            server to Claude Code, with your values in place of the
+            placeholders:
+            <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-all rounded-lg border border-border bg-background px-4 py-3 font-mono text-xs leading-relaxed text-foreground">
+              {INSTALL_CMD}
+            </pre>
+            <span className="mt-2 block">
+              Leave <code className="font-mono">GOOGLE_ADS_MCP_WRITE</code>{" "}
+              unset. That keeps it read-only.
+            </span>
+          </li>
+          <li>
+            <span className="font-medium text-foreground">3.</span> Copy the{" "}
+            <a
+              href={SKILL_FOLDER}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-foreground underline underline-offset-2"
+            >
+              google-ads-program-audit folder
+            </a>{" "}
+            into <code className="font-mono">~/.claude/skills/</code>.
+          </li>
+          <li>
+            <span className="font-medium text-foreground">4.</span> Restart
+            Claude Code and ask:{" "}
+            <span className="italic text-foreground">
+              &ldquo;Why isn&apos;t our Google Ads working?&rdquo;
+            </span>
           </li>
         </ol>
       </div>
 
-      {/* Next step */}
+      {/* Then the call to Mark */}
       <div className="mb-12 rounded-xl border border-border p-6 sm:p-8">
         <h2 className="text-lg font-semibold">Want a second read?</h2>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-          Run it, then get in touch. I&apos;ll go through the theory with you on
-          a short review call and tell you if I&apos;d change the same thing.
+          Run it, then get in touch. I&apos;ll go through what it found with
+          you on a short review call and tell you if I&apos;d change the same
+          thing first.
         </p>
         <Link
           href="/contact"
