@@ -21,7 +21,7 @@ const SKILL_FOLDER =
   "https://github.com/mharnett/mcp-google-ads/tree/main/skills/google-ads-program-audit";
 // TODO: repoint to main once mharnett/mcp-google-ads#163 merges.
 const SCRIPT_FILE =
-  "https://github.com/mharnett/mcp-google-ads/blob/feat/program-audit-script-draft/skills/google-ads-program-audit/script/program-audit-draft.gs";
+  "https://github.com/mharnett/mcp-google-ads/blob/feat/program-audit-script-draft/skills/google-ads-program-audit/script/program-audit.gs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/tools/google-ads-program-audit" },
@@ -257,10 +257,9 @@ export default function GoogleAdsProgramAuditPage() {
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
           No Claude Code and no Google Cloud project. You paste one script into
-          the account and read what it finds. It covers part of the setup
-          checks so far, starting with what the bidder is trained on and
-          auto-applied recommendations. For the full audit, use the Claude Code
-          version above.
+          the account and read what it finds. It runs all 13 checks. Where a
+          check needs your sales records, a page load or a human read, the Logs say so
+          instead of guessing. For those, use the Claude Code version above.
         </p>
 
         <div className="mt-5 flex items-start gap-3 rounded-lg border border-border bg-background p-4">

@@ -188,6 +188,17 @@ test("the Script section gives the steps: Scripts menu, name, paste, Authorize, 
   );
   const file = (await pageText(AUDIT)).match(/SCRIPT_FILE = "([^"]+)"/)?.[1] ?? "";
   assert.match(file, /^https:\/\/github\.com\/mharnett\/mcp-google-ads\/blob\/.+\.gs$/);
+  assert.match(
+    file,
+    /\/skills\/google-ads-program-audit\/script\/program-audit\.gs$/,
+    "links the script under its current name, not the renamed draft",
+  );
+});
+
+test("the Script section states its coverage as the full check list", async () => {
+  const s = scriptSection(await pageText(AUDIT));
+  assert.match(s, /all 13 checks/);
+  assert.doesNotMatch(s, /part of the setup\s+checks so far/);
 });
 
 test("the Script section says Preview, never Run", async () => {
