@@ -9,7 +9,7 @@
 - Website: https://drakmarketing.com
 
 ## MCP Marketing Suite
-A collection of 8 open-source MCP servers with 204 tools:
+A collection of 9 open-source MCP servers with 211 tools:
 
 - **mcp-google-ads** (88 tools): Google Ads API with MCC support, GAQL queries, safe-by-default
 - **mcp-linkedin-ads** (11 tools): LinkedIn Campaign Manager reporting, predictive (lookalike) audiences, multi-account
@@ -18,7 +18,8 @@ A collection of 8 open-source MCP servers with 204 tools:
 - **mcp-google-gsc** (4 tools): Google Search Console, search analytics, URL inspection
 - **mcp-gtm-ga4** (13 tools): Google Tag Manager + GA4, consent auditing, sandbox safety
 - **mcp-reddit-ads** (18 tools): Reddit Ads API v3, targeting, safe-by-default
-- **meta-ads-mcp** (28+ tools): Meta (Facebook/Instagram) advertising
+- **mcp-meta-ads-incrementality** (27 tools): Meta (Facebook/Instagram) insights with incrementality as the default attribution, plus guarded campaign builds (writes off by default, new campaigns and ad sets created paused)
+- **meta-ads-mcp** (28+ tools): Pipeboard's open-source Meta (Facebook/Instagram) advertising server
 
 ## Google Ads Program Audit
 A free, read-only Google Ads Script that audits a stalled business-to-business (B2B) Google Ads program: 10 setup checks (what the bidder is trained on, whether CRM outcomes reach it, auto-applied recommendations, broad match, Performance Max, location targeting, budget limits and more), then 3 on the ads. Paste it into the account, click Preview, and the Logs open with a plain-English summary of what to fix first. It only reads and sends no data out of the account.
