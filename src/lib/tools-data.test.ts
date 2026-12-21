@@ -120,3 +120,23 @@ test("LinkedIn copy reflects 1.2.0's guarded lookalike writes", () => {
   assert.doesNotMatch(copy, /\b7 (read-only )?tools\b|never changes (anything in )?Campaign Manager/);
   assert.match(copy, /lookalike/i);
 });
+
+// Counted from mharnett/mcp-meta-ads-incrementality main on 2026-12-18 (src/toolDefinitions.ts,
+// package.json 0.6.0, npm 0.6.0): 27 tools, 7 read and 20 write.
+test("Meta incrementality entry matches the published server", () => {
+  const t = bySlug("meta-ads-incrementality");
+  assert.equal(t.toolCount, 27);
+  assert.match(t.longDescription, /\bv0\.6\.0\b/);
+  const copy = [t.description, t.longDescription, ...t.features].join(" ");
+  assert.doesNotMatch(copy, /v0\.2\.3|120\+ unit tests/);
+  assert.ok(t.features.some((f) => /paused/i.test(f)), "a feature names the paused-by-default write safety");
+});
+
+test("Meta incrementality is listed before the Pipeboard Meta server, which is labelled as Pipeboard's", () => {
+  const slugs = tools.map((x) => x.slug);
+  assert.ok(slugs.indexOf("meta-ads-incrementality") < slugs.indexOf("meta-ads"), "incrementality listed first");
+  const p = bySlug("meta-ads");
+  assert.match(p.name, /Pipeboard/);
+  assert.equal(p.githubRepo, "pipeboard-co/meta-ads-mcp");
+  assert.match(p.longDescription, /Pipeboard's open-source/);
+});

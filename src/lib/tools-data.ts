@@ -379,47 +379,24 @@ const servers: Tool[] = [
     status: "published",
   },
   {
-    slug: "meta-ads",
-    name: "Meta Ads MCP",
-    package: "meta-ads-mcp",
-    description:
-      "28+ tools for Facebook and Instagram advertising — campaigns, audiences, creatives, and insights.",
-    longDescription:
-      "Manage Meta (Facebook and Instagram) advertising with 28+ tools for campaign management, audience targeting, and creative testing. Available as a hosted service via Pipeboard or self-hosted for full control.",
-    platform: "Meta Ads",
-    toolCount: 28,
-    githubRepo: "",
-    npmPackage: "",
-    installCommand: "",
-    features: [
-      "Campaign management across Facebook and Instagram",
-      "Dynamic creative testing",
-      "Audience targeting and insights",
-      "Ad creative management",
-      "Performance reporting and analytics",
-      "Multi-platform support",
-      "Interest and behavior targeting",
-      "Geographic and demographic targeting",
-    ],
-    status: "published",
-  },
-  {
     slug: "meta-ads-incrementality",
     name: "Meta Ads Incrementality MCP",
     package: "mcp-meta-ads-incrementality",
     description:
       "Meta Marketing API insights with incrementality as the default attribution window — quantifies the gap vs. 7d-click + 1d-view.",
     longDescription:
-      "Most agency Meta reports use the default 7-day-click + 1-day-view attribution, which systematically overstates ad impact. This MCP server makes Meta's `incrementality` breakdown the default and lets you ask for the standard windows in the same call to quantify the gap. v0.2.3 adds a full campaign-build toolset — campaigns, ad sets, ads, creatives, audiences, and lead forms — on top of the incrementality insights, backed by 120+ unit tests covering the incrementality math, attribution-window handling, and Meta SDK request shape. Verify against a sandboxed Business Manager account before production use.",
+      "Most agency Meta reports use the default 7-day-click + 1-day-view attribution, which systematically overstates ad impact. This MCP server makes Meta's `incrementality` breakdown the default and lets you ask for the standard windows in the same call to quantify the gap. v0.6.0 adds a full campaign-build toolset — campaigns, ad sets, ads, creatives, audiences, and lead forms — on top of the incrementality insights, backed by 800+ unit tests covering the incrementality math, attribution-window handling, and Meta SDK request shape. Verify against a sandboxed Business Manager account before production use.",
     platform: "Meta Ads",
-    toolCount: 20,
+    toolCount: 27,
     githubRepo: "mharnett/mcp-meta-ads-incrementality",
     npmPackage: "mcp-meta-ads-incrementality",
     installCommand: "npx mcp-meta-ads-incrementality",
     features: [
       "Incrementality as the default attribution window",
       "Side-by-side comparison vs. 7d-click + 1d-view",
-      "120+ unit tests on the incrementality math and SDK shape",
+      "Campaign, ad set, ad and creative builds; custom and lookalike audiences; lead forms",
+      "Writes off by default; new campaigns and ad sets are created paused; dry-run on edits",
+      "800+ unit tests on the incrementality math and SDK shape",
       "System User token auth (Business Manager)",
     ],
     status: "beta",
@@ -480,6 +457,31 @@ const servers: Tool[] = [
       footnote:
         "Comparison as of November 2026, based on Meta's developer documentation. I run both: Meta's to operate the account, this one to evaluate it.",
     },
+  },
+  {
+    slug: "meta-ads",
+    name: "Meta Ads MCP (Pipeboard)",
+    package: "meta-ads-mcp",
+    description:
+      "28+ tools for Facebook and Instagram advertising — campaigns, audiences, creatives, and insights.",
+    longDescription:
+      "Pipeboard's open-source Meta Ads MCP server, which I run for Facebook and Instagram account management: 28+ tools for campaign management, audience targeting, and creative testing. Available as a hosted service via Pipeboard or self-hosted for full control. For incrementality-first reporting and guarded builds, see the Meta Ads Incrementality MCP.",
+    platform: "Meta Ads",
+    toolCount: 28,
+    githubRepo: "pipeboard-co/meta-ads-mcp",
+    npmPackage: "",
+    installCommand: "",
+    features: [
+      "Campaign management across Facebook and Instagram",
+      "Dynamic creative testing",
+      "Audience targeting and insights",
+      "Ad creative management",
+      "Performance reporting and analytics",
+      "Multi-platform support",
+      "Interest and behavior targeting",
+      "Geographic and demographic targeting",
+    ],
+    status: "published",
   },
 ];
 
