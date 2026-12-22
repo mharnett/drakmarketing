@@ -11,6 +11,76 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "pace-on-a-week-move-budget-on-six",
+    title: "Pace on One Week of Ads Data, Move Budget on Six",
+    date: "2026-12-22",
+    author: "Mark Harnett",
+    excerpt:
+      "An AI agent that moves budget between platforms on last week's ROAS is mostly chasing noise. buildwithclaude's claude-ops marketing optimizer now uses 7 days for pacing and checks 6+ weeks of trend before it recommends a shift.",
+    content: `**Short answer:** Use the last 7 days to check pacing. Use the trend over at least 6 weeks to decide where budget goes. A week of ROAS swings with nothing wrong, so an AI agent that moves money between platforms on last week's number is mostly chasing noise.
+
+**Key takeaways**
+
+- A 7-day pull is a good pacing read: spend against plan, and anything broken.
+- It is too short to decide where the next dollar goes. One week's ROAS swing is usually reversion to the mean.
+- Check the weekly trend over at least 6 weeks before an agent recommends moving budget.
+- Don't filter the pull on \`status = ENABLED\`. Status is today's value, so a campaign paused mid-week drops out along with its spend.
+- buildwithclaude's claude-ops marketing optimizer now works this way. The rule is PMG-003 in the paid-media-agent-guardrails repo.
+
+buildwithclaude merged a change of mine into the marketing optimizer in their claude-ops plugin. davepoon reviewed and merged it a few days after I opened it.
+
+The main change is about how much data you need before you move money.
+
+## What is a 7-day pull good for?
+
+A 7-day pull is a good pacing read. It tells you whether you're spending what you planned and whether anything is broken: overspend, tracking that stopped firing, a landing page that's down, a disapproved ad. Those are facts, not trends, so you fix them right away. One week is enough to see them.
+
+## Why shouldn't an agent move budget on last week's ROAS?
+
+Because one week's ROAS swings with nothing wrong. A campaign has a great week, then a normal one. That's usually just reversion to the mean. Move budget on every swing and the money follows whatever got lucky last week, then comes back the week after. You pay for the churn and learn nothing.
+
+Here's a hypothetical. Non-brand search returns 4x one week and 2.5x the next, and Meta does the opposite. Read week by week, an agent shifts budget twice and ends up where it started. Read over six weeks, both are probably running at about 3x.
+
+It's an easy default for an AI agent to pick up. Pull the last 7 days, compare ROAS by platform, recommend a shift. The query is simple and the answer looks decisive.
+
+## What should the agent check instead?
+
+The weekly trend over at least the last 6 weeks. If this week sits inside the range of those weeks, it's a normal week and the right call is to leave budget alone. If one platform has run ahead for most of those 6 weeks, that's a real difference, and it's worth moving money on.
+
+I wrote more about how much weekly numbers normally move in [Don't Make Ad Decisions From One Week of Data](/blog/dont-decide-from-one-week).
+
+## What changed in buildwithclaude's marketing optimizer?
+
+buildwithclaude is a community collection of plugins, agents and skills for Claude Code. Its claude-ops plugin has a marketing optimizer agent that reads Google Ads and Meta data and recommends budget shifts. It now treats its 7-day pull as a pacing check and looks at 6+ weeks of trend before it recommends moving money.
+
+Two smaller changes went in with it:
+
+- The pull no longer filters on \`status = ENABLED\`. Status is today's value, so a campaign paused mid-week would drop out of the totals along with its spend.
+- Blended ROAS is the top-line number only. Brand vs non-brand on Google, and prospecting vs retargeting on Meta, drive the recommendations.
+
+Thanks to davepoon for the quick review.
+
+If you maintain a marketing tool and want a second pair of eyes on the paid media logic, happy to look.
+
+- [The PR](https://github.com/davepoon/buildwithclaude/pull/990)
+- [The rule: PMG-003](https://github.com/mharnett/paid-media-agent-guardrails/blob/main/rules/PMG-003-dont-decide-from-one-week.md)
+- [All the rules](https://github.com/mharnett/paid-media-agent-guardrails)
+
+## FAQ
+
+### How many weeks of data do you need before changing ad budgets?
+
+At least 6 weeks of weekly results. One week moves a lot with nothing wrong, so compare it to the range of the trailing 6 weeks. Inside that range, leave budget alone. A week outside it, or a lead that holds for most weeks, is worth acting on.
+
+### Should I move budget to the ad platform with the best ROAS last week?
+
+Not on one week alone. Last week's leader is often just the one that got lucky, and it tends to fall back the week after. Check whether it has led over at least 6 weeks, and compare segmented ROAS (brand and non-brand separately) rather than one blended number.
+
+### Why doesn't my Google Ads report total match my billing?
+
+A common cause is a status filter on a date-ranged query. Status is the campaign's value today, so filtering on enabled campaigns drops anything paused or removed during the range, along with its spend. Remove the filter, then drop zero-impression removed rows after the query instead.`,
+  },
+  {
     slug: "google-ads-program-audit-script",
     title: "Codifying My Google Demand Gen Best Practices for Everyone to Use",
     date: "2026-12-17",
