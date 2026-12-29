@@ -50,6 +50,8 @@ Here's a hypothetical. Two ads share an ad group that gets 10,000 impressions.
 
 If your rule is "replace anything below Good", you just dropped Ad A. If Ad B holds its 4% on all 10,000 impressions, you go from 540 clicks to 400.
 
+I checked two B2B software accounts I manage. In 23 ad groups with differently rated ads running over the same weeks, the higher-rated ad had the better CTR in 12, which is about a coin flip. One account leaned toward the higher-rated ads and the other split evenly. It's a 12-week read using today's ratings, not a controlled test.
+
 The same help page says advertisers who take their RSAs from Poor to Excellent see 15% more conversions on average. That's Google's internal data from one week in August 2025, and the page doesn't say the rating caused it. I'd take it as a good reason to fix a Poor ad. It doesn't tell you which of your two live ads is better.
 
 ## What should you judge RSA copy on instead?
