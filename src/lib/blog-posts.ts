@@ -11,6 +11,85 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "ad-strength-is-a-checklist",
+    title: "Use Ad Strength to Write Ads, and CTR to Pick the Winner",
+    date: "2026-12-29",
+    author: "Mark Harnett",
+    excerpt:
+      "Google doesn't use Ad Strength for Ad Rank, Quality Score or auction wins. Use it as a checklist while you write responsive search ads, then judge live ads on impression-weighted CTR and conversion rate.",
+    content: `**Short answer:** Ad Strength is useful while you're writing a responsive search ad (RSA). It tells you how varied your headlines are and how well they match your keywords. To pick a winner between live ads, use click-through rate (CTR) and conversion rate, weighted by impressions.
+
+**Key takeaways**
+
+- Google says Ad Strength isn't used to calculate Ad Rank, Quality Score or auction wins.
+- It rates the assets you wrote, not how people responded to them. An "Average" ad can beat an "Excellent" one.
+- A rule like "replace anything below Good" can swap out your best ad.
+- Compare ads in the same ad group on CTR and conversion rate, and give the most weight to the ads and keywords with the most impressions.
+- The paid media creative strategist in agency-agents now works this way. The rule is PMG-006 in the paid-media-agent-guardrails repo.
+
+I pretty much ignore Ad Strength once an ad is live.
+
+agency-agents, an open source collection of AI agent roles, just merged a small change of mine along those lines. msitarzewski, who runs it, checked it against Google's help page before merging.
+
+## What does Ad Strength actually measure?
+
+Ad Strength rates the assets in a responsive search ad, from Poor to Excellent. Google looks at how relevant they are to your keywords, how many headlines and descriptions you gave it, how different they are from each other, and whether you have enough sitelinks. It's feedback on what you wrote.
+
+Google's help page is pretty direct about the limits. Ad Strength "isn't used to calculate Ad Rank, Quality Score, or auction wins."
+
+That makes it a decent checklist. If it says Poor because you wrote four headlines that all say the same thing, go write some different ones.
+
+## Why can the "Excellent" ad be the worse one?
+
+Because the rating doesn't know how people responded. You can get to Excellent by adding more headlines with more variety and more keywords in them. Some of those headlines will be generic, and Google will show them. The rating goes up when you add them, whether or not anyone wants to click.
+
+Here's a hypothetical. Two ads share an ad group that gets 10,000 impressions.
+
+- Ad A is rated "Average". It takes 70% of the impressions at a 6% CTR, so 420 clicks.
+- Ad B is rated "Excellent". It takes the other 30% at 4%, so 120 clicks.
+
+If your rule is "replace anything below Good", you just dropped Ad A. If Ad B holds its 4% on all 10,000 impressions, you go from 540 clicks to 400.
+
+The same help page says advertisers who take their RSAs from Poor to Excellent see 15% more conversions on average. That's Google's internal data from one week in August 2025, and the page doesn't say the rating caused it. I'd take it as a good reason to fix a Poor ad. It doesn't tell you which of your two live ads is better.
+
+## What should you judge RSA copy on instead?
+
+CTR and conversion rate against the other ads in the same ad group, weighted by impressions and read over at least six weeks. Then check expected CTR on the keywords with the most impressions. It's one of the three parts of Quality Score, and it's Google's own estimate of how likely people are to click.
+
+Two things to watch:
+
+- Google decides which ad to show in each auction, so two ads in a group don't always see the same searches. Treat a small gap as a tie. If the decision matters, run an ad variation experiment.
+- A higher CTR with a worse conversion rate usually means the ad promises something the landing page doesn't. Look at both.
+
+I wrote more about how long to wait in [Don't Make Ad Decisions From One Week of Data](/blog/dont-decide-from-one-week).
+
+## What changed in the agency-agents creative strategist?
+
+The creative strategist is the agent that writes and refreshes ad copy. Its success metric for search ads is now whether a new RSA beats the current one on impression-weighted CTR and conversion rate, once both have enough impressions to compare. Ad Strength stays on as a checklist for variety while the ad is being built.
+
+It also starts a refresh from each ad's impressions, CTR and conversion rate, so it knows which ads are working before it writes anything new.
+
+If you maintain a marketing tool and want a second pair of eyes on the paid media logic, happy to look.
+
+- [The PR](https://github.com/msitarzewski/agency-agents/pull/1232)
+- [The rule: PMG-006](https://github.com/mharnett/paid-media-agent-guardrails/blob/main/rules/PMG-006-ad-strength-is-not-a-kpi.md)
+- [Google's help page on Ad Strength](https://support.google.com/google-ads/answer/9921843)
+
+## FAQ
+
+### Does Ad Strength affect Quality Score or Ad Rank?
+
+No. Google's help page says Ad Strength isn't used to calculate Ad Rank, Quality Score or auction wins. Quality Score comes from expected click-through rate, ad relevance and landing page experience, so work on those if you want a better score.
+
+### Should I pause Google ads with Poor Ad Strength?
+
+Not for the rating alone. Check click-through rate and conversion rate against the other ads in the same ad group first. If the Poor ad is winning, keep it and test a new ad next to it with more varied headlines.
+
+### Is it worth getting Ad Strength to Excellent?
+
+Fixing a Poor ad is worth it. Google reports 15% more conversions on average going from Poor to Excellent, though that isn't proof the rating caused it. Only add headlines you'd want people to see, and judge the result on conversions.`,
+  },
+  {
     slug: "pace-on-a-week-move-budget-on-six",
     title: "Pace on One Week of Ads Data, Move Budget on Six",
     date: "2026-12-22",
