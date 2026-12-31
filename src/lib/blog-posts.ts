@@ -11,6 +11,74 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "enabled-only-reports-hide-your-worst-campaigns",
+    title: "Reporting Only on Enabled Campaigns Hides Your Worst Ones",
+    date: "2027-01-05",
+    author: "Mark Harnett",
+    excerpt:
+      "You mostly pause the campaigns that aren't working. Filter a past period to enabled campaigns and their spend drops out, so CPA looks better than it was.",
+    content: `**Short answer:** If your ads report only includes enabled campaigns, your cost per acquisition (CPA) probably looks better than it was. You mostly pause campaigns that aren't working, so the filter drops your worst results from the period along with the money they spent.
+
+**Key takeaways**
+
+- Campaign status is what it is today, not what it was when the money was spent.
+- Paused campaigns are usually the weak ones, so leaving them out flatters CPA and return on ad spend (ROAS).
+- In the example below, a $118 CPA shows up as $100.
+- Filter on status when you're asking what's live now. Leave it off when you're asking how a period went.
+- The example Google Ads query in Corey Haines' marketing skills no longer has the filter. The rule is PMG-004 in the paid-media-agent-guardrails repo.
+
+You don't usually pause the winners.
+
+Corey Haines' marketing skills is an open source set of marketing instructions for AI agents, with about 70k stars on GitHub. Corey just merged a small fix of mine to the example query in its Google Ads guide.
+
+## Why does filtering to enabled campaigns make CPA look better?
+
+Because the campaigns you paused are mostly the ones that did badly. They spent money during the period, and the filter takes out that spend and the few conversions that came with it. What's left is the campaigns you decided to keep, so the average looks better than the month really was.
+
+Here's a hypothetical month.
+
+- Your live campaigns spent $30,000 and got 300 conversions. That's a $100 CPA.
+- One campaign spent $10,000, got 40 conversions at $250, and you paused it two weeks ago.
+- Filter to enabled and the month reads $100. With everything in, it's $40,000 for 340 conversions, about $118.
+
+If your target is $110, the filtered report says you hit it. You didn't.
+
+It can go the other way if you paused something good, say for budget or a seasonal offer. Either way the number is wrong.
+
+## When should you filter ads data by status?
+
+When the question is about right now. Which campaigns are live, what are their budgets, which ads are running: filter those to enabled. When the question is how a period went, leave status out of the query and include everything that spent money during those dates, whatever its status is today.
+
+If old removed campaigns clutter the results, drop the rows with zero impressions after the query. They had no activity in the period, so nothing goes missing.
+
+## What changed in the marketing skills Google Ads guide?
+
+The first example query in the guide pulled 30 days of clicks and conversions for enabled campaigns only. The filter is gone. There's now a short note on when a status filter is the right call, and a troubleshooting row for anyone whose period totals come out lower than the account's.
+
+It's a pretty normal filter and I see it everywhere. But agents copy examples, so one in a popular guide ends up in a lot of reports.
+
+This is the fourth open source project to take a fix from me for this one, after adloop, Google's official Google Ads MCP server and buildwithclaude. That's a count of my own fixes, not a survey. I wrote about the first two, and the billing mismatch it causes, in [Your Ads Report Is Missing Spend From Campaigns You Paused](/blog/status-filters-hide-spend).
+
+If you maintain a marketing tool and want a second pair of eyes on the paid media logic, happy to look.
+
+- [The PR](https://github.com/coreyhaines31/marketingskills/pull/1250)
+- [The rule: PMG-004](https://github.com/mharnett/paid-media-agent-guardrails/blob/main/rules/PMG-004-dont-filter-history-on-status.md)
+
+## FAQ
+
+### Should I include paused campaigns in my Google Ads report?
+
+Yes, if the report covers a past period and they spent money in it. Their cost and conversions are part of the result. Label them as paused so nobody asks why they aren't running, and leave them out of any list of what's live today.
+
+### Why did my CPA improve after I paused a campaign?
+
+Partly because you stopped the weak spend, and maybe partly because of your report. If it only shows enabled campaigns, the paused one disappears from past weeks too. Compare the same dates with all statuses included before you call it a real improvement.
+
+### How do I see removed campaigns in Google Ads?
+
+Open the Campaigns table and change the campaign status filter from enabled to all. Removed campaigns keep their history, so their cost and conversions still show for the dates they ran. If you use a script or the API, check the query for a status condition.`,
+  },
+  {
     slug: "ad-strength-is-a-checklist",
     title: "Use Ad Strength to Write Ads, and CTR to Pick the Winner",
     date: "2026-12-29",
