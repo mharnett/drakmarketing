@@ -11,6 +11,80 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "dont-pause-on-one-week-below-break-even",
+    title: "Don't Pause a Campaign Over One Week Below Break-Even ROAS",
+    date: "2027-01-12",
+    author: "Mark Harnett",
+    excerpt:
+      "A campaign that makes money overall can still have losing weeks. Work out break-even ROAS from your margin, then check 6+ weeks before you pause a campaign or raise its budget.",
+    content: `**Short answer:** Don't pause a campaign because one week's ROAS (return on ad spend) fell below break-even. Work out your break-even from your margin, then compare it to the trailing 6+ weeks. A campaign that makes money overall can easily have a couple of losing weeks.
+
+**Key takeaways**
+
+- Break-even ROAS is 1 divided by your gross margin. At a 35% margin that's about 2.9x.
+- A campaign averaging 3x at that margin is profitable, and it can still dip below break-even in some weeks.
+- Check at least 6 weeks before you pause a campaign or raise its budget.
+- High ROAS on brand or retargeting is mostly people who already knew you. It's a weak reason to add budget.
+- The ROAS calculator in claude-skills now says this in its recommendations. The rule is PMG-003 in the paid-media-agent-guardrails repo.
+
+claude-skills is Alireza Rezvani's open source collection of skills for AI coding agents, at about 32k stars on GitHub. A small change of mine to its paid ads skill just shipped in v2.14.21.
+
+## How do you work out break-even ROAS?
+
+Divide 1 by your gross margin. At a 35% margin, 1 / 0.35 is about 2.9, so every dollar of ad spend has to bring in about $2.90 of revenue before you make anything on it. A thinner margin pushes that number up. At 20% you need 5x just to get your money back.
+
+That covers the cost of the ads and the product. It leaves out salaries, tools and agency fees.
+
+## Should you pause a campaign that drops below break-even?
+
+Not on one week. If the campaign usually runs just above break-even, normal weekly swings will take it below the line now and then. Look at the trailing 6+ weeks together. If it's under break-even over that whole stretch, then you have a real problem, and pausing or restructuring makes sense.
+
+Here's a hypothetical. Your margin is 35%, spend is the same every week, and the last six weeks came in at 3.4, 2.6, 3.1, 3.3, 2.5 and 3.2.
+
+- Read one week at a time, you'd have paused it twice (the 2.6 and the 2.5).
+- Read together, it averages about 3x. It's making money (a bit).
+
+If spend moves around, don't average the weekly ROAS numbers. Add up six weeks of revenue and divide by six weeks of spend.
+
+Some things shouldn't wait six weeks. If tracking broke, the landing page is down or you're overspending, fix it today.
+
+## When is a profitable campaign worth more budget?
+
+When it has held up for 6+ weeks and the return isn't mostly brand or retargeting. Those campaigns reach people who already know you, and many of them would have bought anyway. A brand campaign at 9x looks like the best place for more money, but it probably can't find many more buyers.
+
+Compare non-brand and prospecting campaigns against their own targets first. If you want to know what brand is really adding, run a holdout test.
+
+## What changed in the claude-skills ROAS calculator?
+
+The paid ads skill has a small script that takes your spend, revenue and margin and returns recommendations. The skill runs it on the week's numbers. Any period below break-even used to get "pause or restructure campaign immediately". It now says to confirm against the trailing 6+ weeks before you pause anything.
+
+The other direction changed too. A clearly profitable period used to get "consider increasing budget or duplicating campaign". Now it asks whether that held for 6+ weeks, and whether it's just brand or retargeting capture.
+
+The math in the script didn't change. It was already right.
+
+This is the third open source marketing toolkit where I've had a fix accepted for this same one-week problem, after Corey Haines' marketing skills and buildwithclaude. That's a count of my own fixes, not a survey, but it's an easy default for an agent to pick up. I wrote about the first one in [Don't Make Ad Decisions From One Week of Data](/blog/dont-decide-from-one-week).
+
+If you maintain a marketing tool and want a second pair of eyes on the paid media logic, happy to look.
+
+- [The PR](https://github.com/alirezarezvani/claude-skills/pull/1216)
+- [The release](https://github.com/alirezarezvani/claude-skills/releases/tag/v2.14.21)
+- [The rule: PMG-003](https://github.com/mharnett/paid-media-agent-guardrails/blob/main/rules/PMG-003-dont-decide-from-one-week.md)
+
+## FAQ
+
+### What is a good ROAS for a 50% margin?
+
+Break-even is 2x, because 1 divided by 0.5 is 2. Anything above that covers the ads and the product. How far above depends on your overhead. If salaries, tools and fees take another 10% of revenue, you need about 2.5x.
+
+### Is a 3x ROAS good?
+
+It depends on your margin. At 50% you break even at 2x, so 3x makes money. At 30% you break even at about 3.3x, so 3x loses money on every sale. Work out your own break-even before comparing yourself to a benchmark.
+
+### Can you run ads below break-even ROAS and still make money?
+
+Yes, if customers come back. A first order can lose money and still pay off when repeat orders cover the gap. Use the margin you actually earn over the customer's first 6 or 12 months, and check that repeat rate in your own data first.`,
+  },
+  {
     slug: "ad-strength-is-a-checklist",
     title: "Use Ad Strength to Write Ads, and CTR to Pick the Winner",
     date: "2026-12-29",
